@@ -1,0 +1,13 @@
+out/
+node_modules/
+Soratelier.html
+*.p12
+*.jks
+*.dpapi
+*.keystore
+*.pem
+.env*
+*.apk
+*.exe
+*.sora
+__pycache__/

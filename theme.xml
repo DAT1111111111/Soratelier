@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Soratelier</string>
+    <color name="paper">#F8F9FD</color>
+    <color name="white">#FFFFFF</color>
+    <color name="orchid">#4B42CF</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorAccent">@color/orchid</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>
