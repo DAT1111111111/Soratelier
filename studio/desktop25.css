@@ -1,0 +1,110 @@
+:root{--round:15px;--paper:#f6f7fb;--track-height:94px}
+#nav #myPaintings{display:flex;min-width:34px;flex:none;color:var(--accent);padding-inline:8px}
+#myPaintings:hover{background:var(--aweak)}
+#myPaintings svg{stroke-width:1.8px}
+#gallery .homeBody,#gallery .homeHead{width:min(1180px,100%);padding-inline:clamp(20px,5vw,54px)}
+#gallery .homeHead{height:78px;border-bottom:1px solid var(--line);gap:6px}
+#gallery .homeTitle{margin:30px 0 18px}
+#gallery .homeTitle button,#returnPainting{padding-inline:17px}
+#returnPainting{margin-right:12px;background:white}
+#gallery .studyHeading{margin-top:35px}
+#gallery .coverCard,#gallery .quickCanvas{border:1px solid #e1e4ef;box-shadow:0 2px 5px #232f5b05;transition:box-shadow .15s,border-color .15s}
+#gallery .coverCard:hover,#gallery .quickCanvas:hover,#returnPainting:hover{background:#fff;border-color:#a5a2ef;box-shadow:0 4px 14px #48468218}
+#gallery .coverCard:is(:focus-visible,:active){outline:2px solid var(--accent);outline-offset:1px}
+#gallery .projectGrid,#gallery .studies,#gallery .quickSizes{gap:18px}
+.projectItem .coverCard img{height:auto;aspect-ratio:1.47;object-fit:contain;background:#eef0f6}
+#gallery .coverCard .caption{padding:13px 15px 15px;gap:4px}
+#gallery .projectItem .caption{padding-right:45px}
+#gallery .caption small,#gallery .caption strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gallery .projectMore{bottom:14px;right:8px}
+#gallery .galleryTools label:focus-within{outline:2px solid var(--accent)}
+#gallery .galleryTools input{outline:none}
+#gallery .galleryTools select{min-width:158px}
+#gallery .homeFoot{margin:26px auto;line-height:1.6;color:#656b81}
+#gallery .localNote{padding:10px 15px;background:#e9e7fd;color:#4d449f;border-radius:10px;overflow-wrap:anywhere}
+#gallery .homeBrand svg{flex:none}
+#gallery .homeTitle h1{font-size:27px}
+#gallery .studyHeading h2{font-size:20px}
+.deskPrefs{display:flex;flex-direction:column;gap:4px}
+.deskPrefs label{display:flex;align-items:flex-start;gap:12px;padding:10px 0;cursor:pointer}
+.deskPrefs small{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.deskPrefs input{flex:none;accent-color:var(--accent);width:17px;height:17px;margin:2px}
+body.animating:not(.editing,.focus) #studioApp .workspace{grid-template-rows:minmax(0,1fr) var(--track-height)}
+body.animating:not(.editing,.focus) #stage{grid-area:1/2/2/3}
+body.animating:not(.editing,.focus) #tools{grid-area:1/1/-1/2}
+body.animating:not(.editing,.focus) #inspector{grid-area:1/3/-1/4}
+#timeline{grid-area:2/2/3/3;gap:4px;padding:11px 12px 10px;box-shadow:0 -3px 14px #27264c08}
+#timeline>button{min-width:34px;min-height:38px;padding:7px;border-radius:9px}
+#timeline #celOptions{min-width:57px;padding-inline:4px;gap:3px}
+#timeline #playTimeline{min-width:40px;min-height:40px}
+#timeline .active{color:var(--accent);background:var(--aweak)}
+#celStrip{margin:0 7px;gap:6px;scrollbar-width:thin;scrollbar-color:#c7c9db transparent}
+#celStrip::-webkit-scrollbar{display:block;height:6px}
+#celStrip::-webkit-scrollbar-thumb{background:#c7c9db;border-radius:5px}
+#celStrip .celThumb{border-radius:8px}
+#celStrip .celThumb:hover{border-color:#8177e9}
+#celStrip .celThumb[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sheetHeading{display:flex;align-items:center;justify-content:space-between;padding:0 1px 5px;gap:6px}
+.sheetHeading strong{font-size:16px;font-weight:650;letter-spacing:-.32px}
+.sheetHeading button{background:var(--soft)}
+#popover .celPair button,#popover.celStart>button{min-height:36px;font-size:13px}
+#popover.paletteSheet .sheetHeading{padding:5px 6px 9px 10px}
+#popover.celStart{padding:14px 16px 16px}
+#popover.celStart .slider{width:100%}
+#popover.celStart .slider input{width:auto;flex:1;min-width:0}
+#popover.celStart .celSub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#popover.celStart .celRow select,.celDialog select{padding:6px 11px;border:1px solid var(--border);border-radius:8px;min-height:34px;color:var(--ink)}
+.celDialog .screen{min-height:0}
+.celFooter .celRow{justify-content:center}
+.celFooter .celRow:first-child{margin:auto;max-width:776px}
+.celFooter .celRow select{max-width:280px}
+.celFooter .celNote{text-align:center;min-height:18px}
+#refTitle{cursor:move}
+#refFrame{cursor:crosshair}
+#refGrip{cursor:nwse-resize}
+.paletteBar{margin:13px 0 5px;gap:6px}
+.paletteBar select{height:31px;border-radius:8px;border:1px solid var(--border);background:white;padding:4px 7px;color:var(--ink)}
+.paletteBar button{min-width:31px;min-height:31px;padding:4px}
+#colorPanel{padding-bottom:10px}
+#studioApp #palette{grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;max-height:88px}
+#studioApp #palette button{max-width:26px}
+#popover .tipBox .starBrush:hover{background:#efedff;color:var(--accent)}
+@media(max-height:850px){
+ :root{--track-height:83px}
+ #timeline{padding-block:8px}
+ #sv{height:clamp(76px,12.5vh,104px)}
+ #studioApp #palette{max-height:58px}
+ .paletteBar{margin:11px 0 3px}
+}
+@media(max-height:685px){
+ #colorPanel{padding-block:7px 4px}
+ #sv{height:65px;margin:6px 0 11px}
+ .paletteBar{margin:9px 0 1px}
+ #studioApp #palette{max-height:54px}
+ #studioApp #palette button{max-width:20px}
+ #popover.celStart>*+*{margin-top:6px}
+}
+@media(max-width:1150px){
+ #timeline{padding-inline:7px;gap:1px}
+ #timeline>button{min-width:32px;padding-inline:5px}
+ #timeline #celOptions{min-width:50px}
+ #celStrip{margin-inline:5px}
+}
+@media(max-width:730px){
+ #timeline #celPrev,#timeline #celNext{display:none}
+ #gallery #returnPainting span{display:none}
+ #gallery #returnPainting{min-width:34px;margin:0;padding:4px}
+ #gallery .homeTitle{margin:19px 0 14px}
+ #gallery .homeTitle h1{font-size:20px}
+ #gallery .projectGrid,#gallery .studies,#gallery .quickSizes{gap:11px}
+}
+@media(max-width:540px){
+ #timeline #celDuplicate,#timeline #celTools{display:none}
+ #gallery .homeTitle button{padding-inline:8px}
+ #gallery .homeTitle button span{display:none}
+ #gallery .galleryTools select{min-width:95px}
+ #gallery .homeHead{height:60px}
+ #gallery .projectItem .caption{padding:10px 34px 10px 8px}
+ #gallery .projectMore{bottom:10px;right:3px}
+ #gallery .homeBrand{font-size:18px}
+}

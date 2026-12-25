@@ -1,0 +1,60 @@
+{
+  "name": "soratelier",
+  "productName": "Soratelier",
+  "version": "2.6.0",
+  "description": "Offline painting studio with pressure-sensitive brushes and editable layers",
+  "author": "Soratelier",
+  "license": "MIT",
+  "private": true,
+  "main": "app/main.cjs",
+  "scripts": {
+    "prepareApp": "node build-app.cjs && node build-share.cjs",
+    "start": "npm run prepareApp && electron .",
+    "portable": "npm run prepareApp && electron-builder --win --dir --x64 --publish never && node package-portable.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "Soratelier.Paint.Studio",
+    "productName": "Soratelier",
+    "copyright": "Soratelier",
+    "electronVersion": "45.8.2",
+    "electronLanguages": [
+      "en-US",
+      "vi"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "compression": "normal",
+    "extraResources": [{"from":"build/SoratelierShare.exe","to":"SoratelierShare.exe"}],
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Soratelier.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "requestExecutionLevel": "user",
+      "unpackDirName": true,
+      "splashImage": "build/splash.bmp",
+      "artifactName": "Soratelier.${ext}"
+    }
+  }
+}

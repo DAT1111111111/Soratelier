@@ -78,3 +78,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+
+The bundled JPEG decoder is based on jpeg-js (https://github.com/jpeg-js/jpeg-js).
+Copyright 2011 notmasteryet.
+The decoder and the pdf.js coefficients above use the Apache License, Version 2.0.
+The full text is included in LICENSE.apache-2.0.txt.
+
+The Windows package includes Electron under LICENSE.electron.txt and carries
+Chromium third-party notices in LICENSES.chromium.html in the runtime.

@@ -1,12 +1,16 @@
-"""Build Soratelier. Python 3.9+, no external dependencies."""
+"""Build one offline HTML file, keeping the original command-line interface."""
+
 from pathlib import Path
+import subprocess
 import sys
-root=Path(__file__).resolve().parent
-def read(name): return (root/name).read_text(encoding="utf-8")
-parts=['psd-codec.js','ipv.js','archive.js','symmetry.js','tips.js','engine.js','mix.js','paintops.js','reel.js','webm.js','files.js','demo.js','study.js','icons.js','core.js','stack.js','brush-lab.js','photoshop.js','panels.js','ruler-ui.js','replay-ui.js','layers.js','selection.js','warp.js','transform.js','filters.js','workshop.js','geometry.js','lettering.js','comics.js','art-data.js','perspective.js','art-tools.js','art-ui.js','art-svg.js','air-mail.js','commands.js','input.js']
-js='\n;\n'.join(read(x) for x in parts)
-assert "</script" not in js.lower()
-html=read('index.html').replace('/* STYLE */',read('style.css')+'\n'+read('upgrade.css')+'\n'+read('tools.css')+'\n'+read('studio23.css')+'\n'+read('studio24.css')).replace('/* CODE */',js)
-out=Path(sys.argv[1]) if len(sys.argv)>1 else root/'Soratelier.html'
-out.write_text(html,encoding='utf-8')
-print(out.name,out.stat().st_size)
+
+
+def build(target):
+    root = Path(__file__).resolve().parent
+    target = Path(target).resolve()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([sys.executable, root / 'studio' / 'build.py', target], check=True)
+
+
+if __name__ == '__main__':
+    build(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).with_name('Soratelier.html'))

@@ -1,0 +1,114 @@
+/* Editable drawing overlays sit above the paper and below floating controls. */
+#vpLines,#artGuides{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;width:100%;height:100%}
+#artGuides{fill:none;stroke:#5549d6;stroke-width:1.5}
+#vpBar,#artActions,#artBar{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:12px}
+#vpBar{top:13px;left:50%;transform:translateX(-50%);max-width:calc(100% - 14px);padding:6px}
+#vpBar strong{padding:0 7px}
+#artActions{left:15px;bottom:16px;padding:4px 6px;max-width:calc(100% - 275px);border-radius:10px;overflow:auto;scrollbar-width:thin}
+#stage:has(#artActions:not([hidden])) :is(#dimensions,#status){display:none}
+#stage:has(#artActions:not([hidden])) #viewbar{left:auto;right:15px;transform:none}
+#artActions button,#artBar button,#vpBar button{font-size:12px;min-height:28px;min-width:28px;padding:5px 7px;flex-shrink:0}
+.artHint{padding:6px 8px;color:#505772}
+#artActions .danger{color:#be3955}
+#artBar{padding:3px 7px;margin:0 10px 7px;background:#f4f3ff;border:1px solid #e6e2fc;border-radius:9px}
+#artBar #editDrawing{color:#493ac7;justify-content:flex-start;flex:1;font-weight:600}
+#artBar #convertDrawing{color:#696885}
+#stack .artBadge{display:grid;place-items:center;position:absolute;right:1px;bottom:1px;padding:2px;border-radius:4px;color:#fff;background:#5449ce;box-shadow:0 0 0 1px #ffffffad}
+body.editing :is(#artGuides,#artActions,#vpLines,#vpBar),body.focus #artActions{display:none!important}
+#perspective.active{color:#5546da;background:#eeecff}
+#opts.artOpts{width:max-content;gap:8px}
+#opts.artOpts>*{flex-shrink:0}
+#opts.artOpts .segments button{min-width:33px;flex:auto}
+#opts.artOpts[data-tool=panels] .segments button{padding-inline:9px;gap:5px}
+#popover.vpMenu .segments button{flex:auto}
+#opts.artOpts .slider{gap:6px}
+#opts.artOpts output{min-width:42px}
+#popover:is(.artStyle,.vpMenu){display:flex;flex-direction:column;gap:13px;padding:12px 16px 16px;max-height:min(690px,calc(100dvh - 25px));overflow:auto}
+#popover:is(.artStyle,.vpMenu)>*{flex-shrink:0}
+#popover .artHeader{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+#popover .artHeader button{min-width:28px;min-height:28px;padding:4px}
+#popover:is(.artStyle,.vpMenu) .slider output{min-width:43px}
+#popover:is(.artStyle,.vpMenu) .slider input[type=range]{width:auto;flex:1;min-width:30px}
+#popover:is(.artStyle,.vpMenu) .slider span{min-width:60px}
+#popover:is(.artStyle,.vpMenu) :is(label,.note){font-size:12px;line-height:1.5}
+#popover.vpMenu .note{margin:0;color:var(--muted)}
+#popover.vpMenu .segments button{font-size:12px;white-space:nowrap;padding-inline:4px}
+#popover :is(.artColor,.typeRow .field){display:flex;align-items:center;gap:8px;justify-content:space-between;flex:1;min-width:0}
+#popover .typeRow .field{flex-direction:column;align-items:stretch;gap:4px}
+#popover .typeRow select{height:32px}
+#popover .artColor input{width:68px;height:31px;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:1px 3px;background:white}
+#dialog:has(:is(#typeDesigner,#pageDesigner)){width:min(790px,95vw);padding:20px 24px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#dialog:has(:is(#typeDesigner,#pageDesigner)) .body{margin:16px 0}
+#dialog:has(:is(#typeDesigner,#pageDesigner))>.actions{border-top:1px solid var(--line);padding-top:13px}
+#dialog:has(:is(#typeDesigner,#pageDesigner)) #error:empty{display:none}
+#typeDesigner,#pageDesigner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+#typeDesigner .artLabel,#pageDesigner .artLabel{font-size:13px;font-weight:610;display:block;margin:0 0 8px}
+#typeDesigner textarea{display:block;width:100%;min-height:78px;resize:vertical;padding:10px 12px;line-height:1.48;font-size:15px;user-select:text}
+#typeDesigner .typePreview{overflow:hidden;background:repeating-conic-gradient(#ebedf4 0% 25%,#fbfcff 0% 50%) center/20px 20px;border:1px solid #e2e3f0;border-radius:10px;margin:14px 0 7px}
+#typeSample,#pageSample{display:block;width:100%;height:auto}
+#typeDesigner .note,#textMeasure,#pageDesigner .pageSummary{color:var(--muted);line-height:1.48;font-size:12px}
+#textMeasure{font-variant-numeric:tabular-nums}
+#typestyle{display:grid;gap:11px}
+.typeRow,.typeCheck{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.typeCheck{gap:7px;font-size:12px;cursor:pointer;min-height:26px;justify-content:flex-start}
+.typeCheck input{margin:0;accent-color:var(--accent)}
+#dialog :is(#typeDesigner,#pageDesigner) .field{margin:0;gap:5px;font-size:12px;color:#444763}
+#dialog :is(#typeDesigner,#pageDesigner) .field :is(input,select){min-width:0;height:33px;font-size:13px;padding:6px 8px}
+#dialog :is(#typeDesigner,#pageDesigner) .field input[type=color]{padding:1px 4px;cursor:pointer;border-radius:7px;border:1px solid var(--line);background:#fff}
+#typestyle .typeRow:first-child label:first-child{flex:1.8}
+#pageDesigner{align-items:center}
+#pageDesigner .pageBoard{background:#ebedf6;border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.pagePresets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pagePresets button{display:flex;flex-direction:column;gap:4px;font-size:12px;border:1px solid var(--line);border-radius:9px;padding:8px 2px;background:#fcfcff}
+.pagePresets button:hover{background:#f6f5ff;border-color:#b7b0f6}
+.pagePresets button[aria-pressed=true]{color:#4230c4;background:#f0eeff;border-color:#7869ee;box-shadow:inset 0 0 0 1px #7869ee;font-weight:630}
+.pagePresets canvas{width:41px;height:auto}
+.pageControls{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:14px 0 5px}
+.pageControls input:disabled{color:#979aac;background:#f2f3f7}
+.pageSummary{display:block}
+#pageDesigner .pageSummary.invalid{color:#ba2844}
+#tools{--tool:clamp(26px,calc((100dvh - var(--head) - 173px)/21),41px)}
+@media(max-height:820px){
+ #tools{gap:1px;--tool:clamp(25px,calc((100dvh - var(--head) - 137px)/20),35px);padding-block:5px}
+ #tools #keys{display:none}
+ #tools button svg{width:17px;height:17px}
+ #artActions{bottom:12px}
+}
+@media(max-height:710px){
+ #tools{--tool:clamp(24px,calc((100dvh - var(--head) - 112px)/20),28px);gap:0;padding-block:3px}
+ #tools hr{margin:1px auto}
+ #tools button svg{width:16px;height:16px}
+ #artBar{padding-block:1px;margin-bottom:4px}
+ #dialog:has(:is(#typeDesigner,#pageDesigner)){padding-block:13px}
+ #typestyle{gap:7px}
+}
+@media(max-width:1320px){#headBtns #symmetry span{display:none}}
+@media(max-width:1220px){#headBtns #replayCount{display:none}#headBtns{gap:2px}}
+@media(max-width:1120px){#headBtns #replayBtn span{display:none}#nav{gap:0}#nav button{padding-inline:7px}}
+@media(min-width:851px) and (max-width:1080px),(max-width:785px){
+ #opts.artOpts{flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:4px}
+ #opts.artOpts .segments button{min-width:29px;padding-inline:5px}
+ #artActions .artHint:not(:only-child){display:none}
+ #artActions button span{display:none}
+}
+@media(max-width:650px){
+ #artActions{bottom:57px;max-width:calc(100% - 16px);left:50%;transform:translateX(-50%);width:max-content}
+ #stage:has(#artActions:not([hidden])) #viewbar{left:50%;right:auto;transform:translateX(-50%)}
+ #artActions .artHint{white-space:normal;text-align:center}
+ #dialog:has(:is(#typeDesigner,#pageDesigner)){padding:14px;width:96vw}
+ #dialog:has(:is(#typeDesigner,#pageDesigner))>.actions{position:sticky;bottom:-14px;background:#fff;padding-block:10px}
+ #typeDesigner,#pageDesigner{grid-template-columns:1fr;gap:12px}
+ #pageDesigner .pageBoard,#typeDesigner .typePreview{max-width:230px;margin:8px auto}
+ #typeDesigner textarea{height:80px}
+ #typeDesigner .note{display:none}
+ #vpBar strong{padding:0 2px}
+ #opts.artOpts button:not(.segments button) span{display:none}
+ #opts.artOpts .slider span{display:inline}
+}
+@media(max-width:490px){
+ #opts.artOpts .segments button span{display:none}
+ #opts.artOpts .segments button{min-width:28px;padding-inline:4px}
+ #title{display:none}
+ #nav{margin-right:auto}
+}
+@media(max-width:360px){#headBtns #perspective{display:none}}

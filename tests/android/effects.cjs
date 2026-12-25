@@ -1,0 +1,46 @@
+const {run,click,label,drag,sig,assert,shot,path,box,xy}=require('./kit.cjs');
+run(async p=>{
+ const tap=id=>click(p,id),pick=async tool=>{await tap('dockTools');await tap('pick-'+tool)};
+ const ready=()=>p.waitForFunction(()=>!!P&&!busy&&zoom<1&&!Gallery.visible()&&!dialog.open);
+ const sample=async(x,y)=>{const q=xy(await box(p),x,y);await p.touchscreen.tap(q.x,q.y)};
+ const back=()=>p.evaluate(()=>SoraMobile.back());
+ const swipe=(x1,y1,x2,y2)=>drag(p,[[x1,y1],[x2,y2]]);
+ await tap('newPainting');await p.fill('#newName','On the go');await p.fill('#newW','540');await p.fill('#newH','740');await tap('accept');await ready();
+ await tap('dockBrush');await tap('createBrush');await shot(p,'mobile-brush');
+ await p.fill('#tipName','Leaves');await tap('accept');await ready();
+ assert.equal(await p.evaluate(()=>customBrushes[0]?.name),'Leaves');
+ const start=await sig(p);await swipe(.12,.8,.74,.76);const stamp=await sig(p);assert.notEqual(start.art,stamp.art);
+ await tap('dockBrush');await tap('shelf-All');await p.locator('#popover .brushItem').filter({hasText:'Studio Pen'}).first().tap({timeout:5500});
+ await pick('symmetry');await tap('ruler-vertical');await back();
+ await swipe(.21,.22,.32,.64);
+ const d=await p.evaluate(()=>{const a=context(A().canvas),pixel=x=>a.getImageData(Math.round(P.width*x),Math.round(P.height*.43),1,1).data[3];return [pixel(.265),pixel(.735)]});
+ console.log('mirror',d);assert(d.every(n=>n>0));
+ await pick('symmetry');await tap('ruler-off');await back();
+ await pick('lasso');await drag(p,[[.11,.15],[.43,.15],[.4,.72],[.14,.72],[.11,.15]]);
+ assert(await p.evaluate(()=>!!sel?.mask));await tap('deselect');
+ await pick('wand');await sample(.48,.54);assert(await p.evaluate(()=>!!sel));await tap('deselect');
+ for(const t of ['smudge','blur','liquify']){
+  await pick(t);const old=await sig(p);await swipe(.25,.38,.46,.38);const changed=await sig(p);assert.notEqual(changed.art,old.art,t);
+  await tap('undo');assert.equal((await sig(p)).art,old.art,t+' undo');
+ }
+ const beforeFx=await sig(p);
+ await pick('filters');await p.waitForSelector('#filter-invert');await tap('filter-invert');
+ await p.waitForFunction(()=>!$('previewApply').disabled);await shot(p,'mobile-filter');await tap('previewApply');await p.waitForFunction(()=>!Workshop.current);
+ const afterFx=await sig(p);assert.notEqual(afterFx.art,beforeFx.art);
+ await pick('transform');await p.waitForSelector('#turnRight');await tap('turnRight');await shot(p,'mobile-transform');await tap('previewApply');await p.waitForFunction(()=>!Workshop.current);assert.notEqual((await sig(p)).art,afterFx.art);
+ await tap('dockLayers');await tap('newMask');await p.waitForFunction(()=>!!A().mask);await shot(p,'mobile-mask');
+ await tap('layerMenu');await label(p,'Group in new folder');
+ await p.waitForFunction(()=>P.layers.some(l=>l.folder));
+ await p.evaluate(()=>{closePop();closeSide()});
+ const grouped=await sig(p);assert(grouped.layers.some(l=>l[2]));
+ await tap('galleryBack');await p.waitForSelector('.projectItem');await p.reload();await p.waitForSelector('.projectItem');await tap('.projectItem .coverCard');await ready();
+ assert.equal((await sig(p)).art,grouped.art);assert.equal(await p.evaluate(()=>customBrushes[0]?.name),'Leaves');
+ await tap('export');const save=p.waitForEvent('download');await label(p,'Photoshop (.psd)');
+ const transfer=await save;assert.match(transfer.suggestedFilename(),/\.psd$/);await p.waitForFunction(()=>!busy);
+ await tap('galleryBack');await p.waitForSelector('.projectItem');
+ await p.setInputFiles('#openFile',{name:'Effects.psd',mimeType:'application/octet-stream',buffer:require('fs').readFileSync(await transfer.path())});
+ await p.waitForFunction(()=>!Gallery.visible()&&!busy);if(await p.evaluate(()=>dialog.open))await tap('accept');
+ const psd=await sig(p);console.log('psd roundtrip',psd.layers);assert.equal(psd.w,540);
+ assert(await p.evaluate(()=>P.layers.some(l=>l.folder)&&P.layers.some(l=>l.mask)));
+ console.log('tested brush studio, symmetry, lasso, wand, smudge, blur, warp, filters, rotate, mask, folder, PSD');
+});

@@ -1,0 +1,31 @@
+const {run,stroke,snap,save,assert,slide,file,fs}=require('./kit.cjs');
+run(async p=>{
+ const click=id=>p.click('#'+id),key=k=>p.keyboard.press(k),read=s=>p.evaluate(s);
+ const fcount=()=>read('P.film.frames.length'),n=await fcount();assert.ok(n>5);
+ const meta=await read('({w:P.film.w,h:P.film.h,n:P.film.frames.length,times:ReelVideo.timing(P.film.frames,1)})');
+ fs.writeFileSync(file('sample-expected.json'),JSON.stringify(meta));
+ await key('p');await click('filmBack');assert.equal(+await p.inputValue('#filmSeek'),n-2);await key('ArrowRight');
+ assert.equal(+await p.inputValue('#filmSeek'),n-1);
+ await slide(p,'filmSeek',3);await click('filmPlay');await p.waitForFunction(()=>+document.querySelector('#filmSeek').value>=4);
+ await click('filmPlay');assert.equal(await p.textContent('#filmPlay'),'Play');await key('Home');assert.equal(+await p.inputValue('#filmSeek'),0);
+ await p.selectOption('#filmSpeed','8');await click('filmLoop');await click('filmPlay');await p.waitForTimeout(2350);
+ assert.equal(await p.textContent('#filmPlay'),'Pause');await click('filmLoop');await p.waitForFunction(()=>document.querySelector('#filmPlay').textContent==='Play');
+ await p.selectOption('#filmSpeed','1');
+ const still=await save(p,()=>click('filmStill'),'sample-final.png');assert.ok(still.endsWith('.png'));
+ await p.evaluate(()=>{window.vp8Encoded=0;if(globalThis.VideoEncoder){const f=VideoEncoder.prototype.encode;VideoEncoder.prototype.encode=function(...a){window.vp8Encoded++;return f.apply(this,a)}}});
+ const name=await save(p,()=>click('filmExport'),'sample.webm');assert.ok(name.endsWith('.webm'));
+ console.log('VideoEncoder frames',await read('window.vp8Encoded'),fs.statSync(file('sample.webm')).size);
+ await p.waitForFunction(()=>!busy);await click('closeReplay');
+ await save(p,()=>p.evaluate(async()=>download(await ReelVideo.exportVideo(P.film,1,()=>{},null,true),'sample-fallback.webm')),'sample-fallback.webm');
+ console.log('WebP fallback bytes',fs.statSync(file('sample-fallback.webm')).size);
+ await key('p');await click('recordToggle');assert.equal(await read('P.film.recording'),false);await key('Escape');
+ await stroke(p,[[.33,.31],[.65,.75]]);assert.equal(await fcount(),n);
+ await key('p');await click('recordToggle');assert.equal(await fcount(),n+1);assert.equal(await read('P.film.frames.at(-1).kind'),14);
+ await click('filmClear');await key('Escape');assert.equal(await fcount(),n+1);assert.equal(await p.isVisible('#replay'),true);
+ const crc=await read('IPV.crc(P.film.reader().seek(P.film.frames.length-1).data)');await click('filmClear');await click('confirmClear');
+ assert.equal(await fcount(),1);assert.ok(await p.isDisabled('#filmExport'));assert.equal(await read('IPV.crc(P.film.reader().seek(0).data)'),crc);
+ await click('recordToggle');await click('closeReplay');assert.equal(await read('P.film.recording'),false);
+ await save(p,()=>click('save'),'paused.sora');await p.waitForFunction(()=>!busy);
+ assert.deepEqual(await read('(async()=>{const q=await StudioFiles.decode(await StudioFiles.encode(P));return [q.film.recording,q.film.frames.length]})()'),[false,1]);
+ console.log('Seek, playback, loop, pause, resume, clear and paused save passed')
+});

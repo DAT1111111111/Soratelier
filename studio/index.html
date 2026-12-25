@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Soratelier</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<section id="gallery" hidden aria-label="My paintings"></section>
+<div id="studioApp">
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><defs><linearGradient id="wing" x1="0%" x2="100%" y1="0%" y2="90%"><stop stop-color="#7086ff"/><stop offset="1" stop-color="#4435cb"/></linearGradient></defs><path d="M2 23C10 7 19 4 34 3L22 17 6 24Z" fill="url(#wing)"/><path d="M5 28C9 22 18 21 30 17 22 28 15 32 5 32Z" fill="#5149dc"/><path d="m10 20 22-15-13 14z" fill="#a4caff"/></svg><span>Soratelier</span></div>
+ <nav id="nav"></nav>
+ <button id="title" title="Rename project" aria-label="Rename project"><span id="docName">New painting</span><span id="nameIcon"></span></button>
+ <div class="actions" id="headBtns"></div>
+</header>
+<div class="workspace">
+ <aside id="tools"></aside>
+ <main id="stage">
+   <div id="paper"><canvas id="surface"></canvas><svg xmlns="http://www.w3.org/2000/svg" id="guides" aria-hidden="true"></svg><div id="selection"></div></div>
+   <svg id="vpLines" xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true"></svg>
+   <svg id="artGuides" xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true"></svg>
+   <div class="floating" id="vpBar" hidden></div>
+   <div class="floating" id="artActions" hidden></div>
+   <canvas id="selectionArt" hidden aria-hidden="true"></canvas>
+   <svg id="poseGuides" aria-hidden="true" hidden></svg>
+   <div id="ghosts"></div><div id="cursor"></div><div id="opts" class="floating"></div>
+   <div id="dimensions"></div>
+   <div id="viewbar" class="floating"></div>
+   <div id="status" role="status"></div>
+   <div id="notify" role="status" hidden></div>
+ </main>
+ <aside id="workbench" role="region" aria-label="Edit preview" hidden></aside>
+ <aside id="inspector">
+  <section id="colorPanel">
+   <div class="heading"><h2>Color</h2><div class="actions"><label id="hexgroup"><span id="colorDot"></span><input spellcheck="false" maxlength="7" id="hex" aria-label="Hex color"></label><button id="picker" aria-label="Pick a color" title="Eyedropper (I)"></button><button title="Close panel" aria-label="Close panel" class="mobileClose"></button></div></div>
+   <div id="sv" role="application" aria-label="Saturation and brightness" tabindex="0"><div id="svHandle"></div></div>
+   <div id="spectrum" role="slider" aria-label="Hue" aria-valuemin="0" aria-valuemax="360" tabindex="0"><div id="hHandle"></div></div>
+   <div id="palette"></div>
+  </section>
+  <section id="layerPanel">
+    <div class="heading"><h2>Layers <span id="layerCount"></span></h2><div class="actions" id="layerHead"></div></div>
+    <div id="blendrow"><select id="blend" aria-label="Layer blend mode"></select><div class="actions" id="locks"></div></div>
+    <div id="layerOpacity"></div>
+    <div id="maskBar" hidden></div><div id="artBar" hidden></div>
+    <div id="stack"></div>
+    <div id="layerFoot"></div>
+  </section>
+ </aside>
+</div>
+</div>
+<div id="popover" hidden></div>
+<div id="shade" hidden></div>
+<dialog id="dialog"></dialog>
+<dialog id="replay" aria-label="Timelapse player"></dialog>
+<input type="file" id="openFile" accept=".sora,.ora,.psd,.ipv,image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
+<input type="file" id="openPSD" accept=".psd" hidden>
+<input type="file" id="importFile" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
+<div id="loading"><span></span>Opening studio…</div>
+<script>/* CODE */</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+const {run,click,label,drag,sig,assert,shot}=require('./kit.cjs');
+run(async p=>{
+ const tap=id=>click(p,id);
+ const create=async what=>{await tap('dockCreate');await label(p,what)};
+ const info=async()=>p.evaluate(()=>({guide:P.perspective?.count,layers:P.layers.map(l=>l.drawing?[l.drawing.kind,l.drawing.items.length,l.drawing.items[0]?.text]:[l.folder?'folder':'pixels',!!l.mask])}));
+ await tap('new-Portrait');await p.waitForFunction(()=>!!P&&zoom<1);
+ await create('New vector layer');await tap('art-pencil');
+ await drag(p,[[.23,.2],[.7,.25],[.61,.49],[.47,.3]],5);
+ await tap('art-select');await shot(p,'design-vector');
+ assert.equal((await info()).layers[1][1],1);
+ await create('Speech balloon');await shot(p,'design-type');
+ await p.fill('#words','Hi!');await p.fill('#fontSize','68');await tap('accept');
+ await p.waitForSelector('#editText');await tap('editText');
+ await p.fill('#words','Xin chào!');await p.selectOption('#font','serif');await tap('accept');
+ await shot(p,'design-letter');assert.equal((await info()).layers[2][2],'Xin chào!');
+ await create('Comic panels');await tap('layout-manga');await shot(p,'design-comics');await tap('accept');
+ assert((await info()).layers.some(l=>l[0]==='panels'&&l[1]>=3));
+ await tap('art-split');await shot(p,'design-panels');
+ await create('Perspective ruler');await tap('vpMode2');await shot(p,'design-ruler');await tap('vpPlace');
+ await p.waitForSelector('#vpDone');await shot(p,'design-vp');await tap('vpDone');
+ const before=await info(),paint=await sig(p);
+ console.log('objects',before,'frames',paint.record);assert.equal(before.guide,2);
+ await tap('galleryBack');await p.waitForSelector('.projectItem');await p.reload();await p.waitForSelector('.projectItem');
+ await tap('.projectItem .coverCard');await p.waitForFunction(()=>!!P&&zoom<1);
+ assert.deepEqual(await info(),before);assert.equal((await sig(p)).art,paint.art);assert.equal((await sig(p)).record,paint.record);
+ await tap('dockLayers');await shot(p,'design-layers');
+ const textRow=p.locator('#stack .layer').filter({hasText:'Xin chào!'}).first();
+ await textRow.tap();await p.locator('#layerPanel .mobileClose').tap();await tap('dockTools');await tap('pick-text');await tap('editText');
+ assert.equal(await p.inputValue('#words'),'Xin chào!');await p.fill('#words','Hello again');await tap('accept');
+ assert.notEqual((await sig(p)).art,paint.art);
+ await create('Timelapse');await p.waitForSelector('#filmPlay');await shot(p,'design-replay');await tap('filmPlay');await p.waitForTimeout(700);await tap('closeReplay');
+ assert.equal(await p.evaluate(()=>$('replay').open),false);
+ console.log('save/reload/redraw, text edit, timeline')
+});

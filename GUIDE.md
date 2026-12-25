@@ -1,6 +1,130 @@
-# Soratelier 2.4
+# Soratelier 2.6 for Windows
 
-Soratelier is an independent, offline drawing studio for modern desktop browsers. Open **Soratelier.html** directly in Chrome or Edge. A server, account, or package installation is unnecessary.
+| To start | Use |
+|---|---|
+| Browse recent work | **Ctrl+Shift+O** or **File → My paintings** |
+| Edit shadows, glow and colors | **Create → Layer effects** |
+| Import the six study brushes | **File → Studio kit → Lantern Ferry kit** |
+| Crop without scaling | **Canvas → Crop & extend** |
+| Start an animation | **Create → Frame animation** |
+| Preview or export the animation | **F9** |
+| Open a floating reference | **Ctrl+R** |
+| Star a brush | Click the brush name, then its star |
+| Draw an editable path | **N** or **Create → New vector layer** |
+| Add or change lettering | **T** |
+| Draw in perspective | **O** |
+| Set up a comic page | **C** or **Create → Comic panels** |
+| Try all four tools | **File → Open comic study** |
+| Put the current layer in a folder | **Ctrl+G** |
+| Add a mask | Square mask button above **Layers** |
+| Make a new brush | **B → brush name → Create** |
+| Open a PSD | **File → Open Photoshop PSD** |
+| Save a layered PSD copy | **Export → Photoshop (.psd)** |
+| Save the editable Soratelier project | **Ctrl+S** or **Ctrl+Alt+S** for Save As |
+
+## Finishing tools in 2.6
+
+Start in **My paintings → Lantern Ferry**. Each visit opens a fresh copy. Select **08 · Amber light**, open **Create → Layer effects**, and try changing the glow color from amber to cool blue. Choose **Before** to compare. **Cancel** leaves the layer as it was.
+
+### Edit a layer’s appearance
+
+Open **Create → Layer effects** or the individual layer’s **…** menu. Select a quick style, or combine the six controls below. A dot marks an enabled effect. Tap the large color chip to open the color picker, or enter a hex color. The smaller chips use your current foreground, background, white and black.
+
+| Effect | Try this |
+|---|---|
+| Curves | Add points on the graph and drag to change contrast. Choose Red, Green or Blue to edit one channel. |
+| Gradient map | Map the darkest pixels to the first stop and highlights to the last. Reduce strength to restore the original colors. |
+| Halftone | Change dot pitch and angle. Turn on **Transparent paper** to let the layers below show through. |
+| Outline | Give a character or lettering a solid edge. |
+| Glow | Try warm light around the windows or a fine glow around fireflies. |
+| Shadow | Move the shadow horizontally or vertically, then change softness and opacity. |
+
+**Apply** keeps the original pixels, lettering and vector objects editable. Reopen effects from the layer menu to change them, disable the whole set, or copy and paste the settings to another layer. The master switch keeps the settings while hiding them. Use the reset arrow beside **Quick styles**, then apply, to remove all of them. For a folder, select a child layer. Layer effects apply before the layer mask, clipping and blending. Tap **1×** for a closer view and drag to pan. The preview fits the screen and may approximate fine details. Check the canvas at actual size.
+
+Use **Bake effects into pixels** on a paint layer to make a permanent-looking edit that you can still undo during this session. **Apply mask and effects** bakes both together so the clipped result stays the same. Keep a separate .sora master if you may need to adjust the live effects again.
+
+With a keyboard, use **Ctrl+Shift+F** for Layer effects, **Ctrl+Alt+C** for Crop & extend and **Ctrl+Shift+K** for Studio kit.
+
+### Paint a gradient
+
+Select **Gradient** and open the colored strip. Choose **Linear**, **Radial**, **Mirror** or **Sweep**. Tap the ramp to add a stop, then drag it or change **Position**. The first and last stops stay at the ends. Each of the two to eight stops has its own color and opacity. **Use current paint colors** links the endpoints to the main paint swatches. Give a ramp a name, choose **Save preset**, then **Apply**. Saved ramps are also available in Gradient map. Drag on the canvas to draw.
+
+### Fill line art
+
+Choose **Fill → Smart fill**. On a blank layer below the ink, enable **Sample all visible layers**. Start with **Close gaps** at 2 px and **Expand** at 1 px. The first setting can seal narrow openings. The second spreads paint under the lines. Lower both for fine details. **Connected** works on one region. **All matches** changes separate regions of the same color within the selection. **Erase** removes matching coverage on an unlocked paint layer. A selection limits the result. Reset to return to ordinary fill.
+
+### Crop or add room
+
+Use **Canvas → Crop & extend**. Drag a corner, edge or the frame interior. Enter exact dimensions, choose an aspect ratio or snap the frame to one of nine anchor positions. **Selection** frames the selection’s bounding rectangle. **Trim visible** uses the current visible artwork, ignoring white paper. **Add border** expands all four edges by the entered amount. Choose white or transparent paper.
+
+The crop affects every layer, mask and animation frame, including hidden ones. Review other frames before committing a tight crop. Pixels outside the new frame are discarded when applied. Undo is available in the current session. For an independent original, save a separate project first. Use **Resize painting** to resample instead.
+
+### Carry a brush library
+
+Open **File → Studio kit → Lantern Ferry kit** and select **Add to library**. The collection contains six saved brushes, two palettes, three gradients and six favorite markers. Find **Firefly trail**, **Willow sprig**, **Silk lantern**, **River glints**, **Distant swallows** and **River reeds** in the brush library’s **Saved** tab.
+
+From **Studio kit**, select categories and choose **Export kit**. Transfer the resulting `.sorakit` file to the other device. Open **File → Studio kit → Import kit**, review the counts and choose **Add to library**. Import skips matches and renames conflicts. A saved brush must travel with its favorite marker unless it is already in the destination library. The limits are 32 saved brushes, 32 palettes and 36 gradients. Kits exclude your paintings and recent color history.
+
+### Keep effects editable
+
+Use **.sora** on version **2.6 or newer** on both devices. Earlier releases can ignore the effect settings and drop them when saving. PNG, JPEG, animation frames, PSD and OpenRaster render the visible effects into pixels. SVG exports the original editable shapes without the raster effects. Keep a .sora original for live adjustments and save a PNG for a visual reference, especially if the other device has different fonts.
+
+## Start with Lily Pond
+
+Press **Ctrl+Shift+O** or click the four squares next to the Soratelier logo to open **My paintings**. Choose **Lily Pond** under **Studio studies**. The sample opens as your own editable copy. Press **F9** to watch the koi swim through 30 frames at 12 fps, then pause and drag the slider to inspect a pose. Close the player and select a frame to paint on it. The water and flowers stay fixed.
+
+### Animate your own painting
+
+1. Choose **File → New canvas** and check **Frame animation**. Start at 800 × 600 for a short loop. In an existing painting, choose **Create → Frame animation** to animate a layer, add a blank frame or turn eligible visible layers into frames.
+2. Paint a pose. Click **+** on the timeline for a blank frame or click the overlapping squares to duplicate the current pose. Scroll over the thumbnail strip to move along the timeline.
+3. Click the overlapping circles for **Onion skin**. The previous drawing appears pink and the next drawing appears blue. Use **Tint** to adjust their strength. The guides stay out of every export.
+4. Click the frame counter or the selected thumbnail for **Speed**, **Hold**, **Playback**, reordering and deletion. A hold of 3 at 12 fps keeps the pose on screen for a quarter of a second. Choose **Loop**, **Ping-pong** or **Play once**.
+5. To combine paint, text, a mask and vector lines in a single pose, put those layers in a top-level folder and make it a frame. The timeline plays from the bottom of the layer stack up. Ordinary layers stay visible across all frames. Use the layer menu to change a frame to a fixed layer or animate a fixed layer.
+6. Choose **Hide timeline** when you need more space. The filmstrip button beside zoom brings it back.
+
+| Keyboard action | Shortcut |
+| --- | --- |
+| Open My paintings or return to the canvas | Ctrl+Shift+O |
+| Return from the gallery | Esc |
+| Previous or next frame | Comma or period |
+| New blank frame | Alt+N |
+| Duplicate frame | Alt+D |
+| Preview and export animation | F9 |
+| Open reference controls | Ctrl+R |
+
+### Save or share an animation
+
+Press **Ctrl+S** for an editable **.sora** project. On Windows, use **Ctrl+Alt+S** to save a new file. Use version **2.5 or later** on both devices to preserve animation timing. Transfer the file to your Android device and open it from **My paintings → Open**. Older compatible editors can display the layers but may discard timing when saving. Keep an original copy.
+
+Press **F9** or use **Export → Animation** for a rendered file.
+
+| Format | Use |
+| --- | --- |
+| GIF | Animated image up to 960 px on the long edge. Each frame uses up to 256 colors. GIF transparency is on or off. Delays round to hundredths of a second. |
+| WebM | One cycle of VP8 video up to 1920 px on the long edge. Transparent areas appear white. |
+| PNG sheet | A grid in playback order, left to right and top to bottom. The player shows cell dimensions before export. A hold does not duplicate a cell. Large sheets scale down to fit the size limit. |
+| Still PNG | Pause or scrub to a frame to export that drawing and all fixed layers at full resolution. |
+
+**Open** a GIF to edit its frames. Delays of 20 ms or longer are preserved. Missing or very short delays use 100 ms. Changing **Speed** replaces all imported delays. Changing **Hold** affects one frame. **Import image as layer** takes the first picture only.
+
+**Timelapse** records how you painted. **Animation** plays your chosen poses. Press **P** for your recording or **F9** for the animation. A .sora file can contain earlier, hidden or undone artwork in its recording. Clear the recording before sharing a project if that matters.
+
+**Export → Share PNG…** saves the visible image to a location you choose and opens Windows Share. You select the app or recipient. If sharing is unavailable, you still have the exported file.
+
+### References and colors
+
+- Press **Ctrl+R** or choose **Create → Reference image**. Open an image or take a snapshot of the canvas. Drag the title bar to reposition it or the lower right corner to resize. Scroll to zoom, drag to pan and click to sample a color. The top buttons fit, mirror, minimize and close the reference. Restore a minimized reference with the small picture button. References stay out of the painting, timelapse and exported files. Switching paintings or closing the app clears the reference.
+- In **Color**, select **Studio**, **Recent colors** or one of your palettes. **+** adds the current color. Use **…** to make a named palette, rename one, remove a color or extract up to nine colors from a reference or canvas. You can keep up to 32 palettes of 36 colors each.
+- Click a brush name to open the library. Star your most-used brushes and find them in **Favorites**. Click the star again to remove one.
+- For a touchscreen, open **Canvas → Drawing preferences**. Turn finger drawing off to pan with one finger and draw with the pen. With finger drawing enabled, hold on the canvas to pick a color. Use two fingers to zoom or pan, tap with two to undo, or tap with three to redo. You can disable these shortcuts individually by type.
+
+### Find and protect your work
+
+The editor starts with the most recent local project. The first launch of this version copies an existing single-project autosave into **My paintings** and leaves the previous data intact. The initial Cape Solace demo is added to the gallery when you edit it.
+
+- Search by name, sort by date, name or size, or select **Animations** to see projects with a timeline. Click **…** on a painting to pin, duplicate, save a separate .sora copy or delete the local copy. Deleting a gallery item keeps separate files on disk.
+- The gallery, preferences, palettes and brush favorites are local to this installation or browser profile. Keep independent **.sora** backups of important work. A gallery copy and a file on disk can diverge. The first save from a restored gallery project lets you choose a destination.
+- The undo stack remains available when you visit the gallery and return to the same open painting. Switching projects or restarting clears the undo stack.
 
 ## Draw an editable comic
 
@@ -46,6 +170,18 @@ Save a **.sora** project to retain paths, lettering, panels, perspective setting
 - **Export → Current layer SVG** writes the active vector, text or panel layer as a standalone drawing. Ordinary curves stay paths. Pressure strokes become filled outlines. Lettering uses SVG text. An enabled layer mask is embedded as an image. Other layers and their blending are excluded. SVG is export-only.
 - **PSD** keeps the layer stack and masks. Text, panel borders and vector artwork become rendered pixels in each corresponding layer. **OpenRaster** also combines folders and applies masks. PNG and JPEG capture the visible image.
 - Filters and some paint tools require pixels. Choose **Add layer** to keep editing the original objects. **Convert to pixels** and layer merges bake the artwork. **Ctrl+Z** restores it while the action remains in history.
+
+## Example files
+
+Open **Lantern Ferry.sora** for a ten-layer painting with editable lighting. **Lantern Ferry.png** is the reference image. Import **Lantern Ferry.sorakit** from **File → Studio kit** to add the matching brushes, palettes and gradients.
+
+Extract **Soratelier-Examples.zip**. Open **Lily Pond.sora** in version 2.6 and press **F9**. The matching GIF shows the finished loop. The .sora contains all 30 poses and two fixed layers.
+
+Open **Air Mail.sora** in Soratelier 2.6, choose the layer **Flight · paper plane**, and click **Edit** just above the stack. With the selection arrow, drag around the large plane to select its paths. Drag a corner to scale the drawing. Try **Ctrl+Z** to restore it. **Flight.svg** contains this vector layer on its own. **Air Mail.png** shows the finished page and **Air Mail.psd** contains the eight rendered layers and white paper.
+
+Open **Sea lavender.sora** to try folders, masks and a custom brush. The Wildflowers mask is selected. Press **B**, choose black on the Mask strip, and paint across the flowers along the bottom edge. Press **X** and paint them back. Open the Foreground folder to see the separate layers. Shift-click its mask to compare the whole group.
+
+To try the matching brush, click the brush name, choose **Create → File…**, select **Sea lavender.sorabrush**, and press **Save brush**. Select the paint thumbnail of **Sea lavender** or create a new paint layer before stamping. The same folder structure is included in **Sea lavender.psd**.
 
 ## Folders and masks
 
@@ -138,115 +274,4 @@ For both Filters and Free transform, hold **Before** to compare, use **Reset** t
 
 ### Save and replay
 
-**Save** downloads the layered `.sora` file. **P** opens timelapse replay. The project saves committed paint and recorded edits. Earlier frames can include work that you hid or undid. Pause and clear the recording before sharing a file if you want to leave that history out. The current selection, outline, on-canvas handles, temporary previews and undo history are session controls. They stay out of the exported artwork.
-
-## Performance changes in 2.1
-
-Soratelier combines coalesced stylus samples, redraws changed areas of the layer stack and stores smaller undo patches. The brush library prepares visible previews first. The project writer freezes all layers together, encodes changed layers in background workers when available and reuses the unchanged images between saves. Each .sora file is a complete, independent project compatible with version 2.0.
-
-## Start painting
-
-On first launch the editable 1440 × 1080 painting *Cape Solace* opens with a blank **Paint here** layer. Use **File → New canvas** for a blank document. The white background can be hidden from the bottom of the layer stack. On a small screen, open the stacked-sheets button for the color and layer panels.
-
-## Painting tools
-
-For a guided example, choose **File → Open symmetry study**. The nine layers of *Midnight Bloom* are editable. Select **Timelapse** and press **Play** to see the 61 frames. The empty top layer has eight-fold kaleidoscope symmetry with its guides hidden. Save any current work to a named file before switching paintings.
-
-### Brush library
-
-Press **B**, click the brush name, then search or choose a category. **Enter** selects the first matching brush. Each card previews a pressure stroke. Use the sliders icon next to Opacity to adjust a brush. Stamp tips support spacing, scatter, angle and rotation along the path. **Save as custom brush** keeps a named copy locally. Up to 32 custom brushes can be stored. Resetting a tip leaves saved presets intact.
-
-| Group | Brushes |
-|---|---|
-| Ink | Studio Pen, Fineliner, Tapered Ink, Broad Nib, Chisel Marker, Pixel Square |
-| Sketch | Pencil, Chalk, Charcoal, Rake |
-| Paint | Dry Gouache, Edge Wash, Airbrush, Fine Spray, Ink Splatter |
-| Pattern | Halftone, Stitches, Dot Chain, Starlight |
-| Nature | Leaves, Meadow, Blossom |
-
-Fineliner and Pixel Square hold a uniform diameter. Tapered Ink also responds to speed with a mouse. Airbrush builds up as it moves. For pressure-sensitive tips, **Min. size** sets the lightest diameter as a percentage of full size. A higher **Curve** setting needs a firmer press to reach the same width.
-
-### Smudge and blur
-
-Press **S** for Smudge and drag from one color into another. Press **K** for Blur and paint along the edge you want to soften. Size controls the area. Strength controls how much color moves or softens. The stabilizer and hardness sliders are in the tool settings. Both tools respect selection boundaries and Alpha Lock.
-
-These tools sample paint on the active layer. A blank layer has nothing to blend. **Copy visible** creates an editable composite above the original layers. If the paper is transparent, the original layers are hidden so that translucent areas keep their original opacity. Undo the copy to restore the original visibility in one step.
-
-### Symmetry
-
-Press **Y**. Choose Vertical, Horizontal, Four-way, Angled, Radial or Kaleidoscope. The last two offer 2 to 12 sectors. Each kaleidoscope sector has a reflected pair, up to 24 simultaneous strokes. Choose **Place center** and click or drag on the painting. **Esc** cancels placement. **Reset** centers the guide and resets its angle. Hide the guides without disabling symmetry or choose **Off** to paint normally.
-
-Brush, eraser, smudge, blur, liquify, line, rectangle and ellipse follow the ruler. Undo reverses all copies of one stroke together. Guides and cursor circles stay out of images and video. The ruler is saved with the project.
-
-### Timelapse and privacy
-
-Press **P** to review the painting. **Space** plays or pauses, **←** and **→** step through frames, and **Home** and **End** jump to the start or finish. Drag the timeline to scrub. The speed selector applies to playback and export. **Save frame** writes a still PNG at the recording resolution. **Export video** creates a silent WebM video with transparency composited on white. Speed ranges from 0.25× to 8×.
-
-Recording starts automatically. Soratelier records visible painting changes locally, including intermediate stroke samples, layer changes, undo and redo. It skips idle time. It does not record other windows, menus, the pointer or audio. **Recording** pauses capture. **Paused** resumes with the current painting.
-
-**A shared .sora project can expose earlier work, including things you hid or undid.** To share a project without earlier frames, pause recording, choose **Clear recording**, confirm, and save a separate copy. Clearing keeps the current painting and all its layers. It cannot be undone. Use PNG to share only the final visible image. Invisible layers are still editable in the project.
-
-Replay starts from the current painting when you open a version 1 project, an image, or an imported document. The bundled *Cape Solace* example shows the layers assembling. Recording uses an even-sized canvas up to 1280 pixels on its longer side. Resizes preserve the original recording frame. Long or complex sessions thin older frames to stay within the replay budget of 80 MiB, 7,200 frames and about 201 million pixel updates. Editing and full-size PNG export use the original layer resolution.
-
-
-## Layers and editing
-
-* The highest row appears on top. Use **+** to add a layer. Drag a row or use the up and down buttons to change its position. Double-click the name or choose **Rename layer** from the layer menu.
-* The eye toggles visibility. The three controls beside the blend menu clip to the underlying layer, lock alpha, and lock the layer. Clip places a layer inside the nearest unclipped layer below. Alpha Lock lets you recolor existing paint and protects transparency. Turn it off before erasing.
-* The layer footer includes duplicate, merge down, and delete. Merge down bakes the two visible layers into a Normal raster. If either depends on a special blend with lower layers, the result can change. Undo restores the pair.
-* Rectangle, Lasso and Magic Wand selections limit raster strokes, shapes and fills. Move drags a whole layer or selected pixels. Flip, Rotate and Scale affect the whole active layer about the canvas center. Out-of-bounds pixels are cropped. Text and vector layers keep their editable object data and can extend beyond the page.
-* The eyedropper samples visible color when a paint layer is active. Fill works on adjacent pixels. **All layers** uses the visible result for the fill boundary. The gradient runs from the foreground to the second color. Swap with X. Hold Shift while dragging a shape to constrain its proportions or angle.
-
-## Keep your work
-
-**Save** downloads a layered .sora project. **File → Open** loads it again. Save a file before you close a session, switch browsers, move the HTML, or replace a project. The studio keeps just one local browser autosave. Browser storage can be cleared, limited or disabled. Custom brushes and the autosave are separate from project files. Undo history and selection do not survive reopening.
-
-| Format | Support |
-|---|---|
-| .sora | Native layered project with editable vectors, text, comic frames, perspective, folders, masks, pixel data, names, order, active layer, opacity, blending, visibility, clipping, locks, paper, symmetry and optional timelapse |
-| .psd | Import Photoshop documents and export 8-bit RGB layered copies with masks and folders |
-| .sorabrush | Import and export custom stamps in the brush creator |
-| .ora | OpenRaster interchange. Soratelier bakes masks and folder interiors into raster layers. Import can expand groups. Some modes and clipping vary between editors |
-| .ipv | Read-only import of supported raw ibisPaint snapshots. Oversized rasters may be reduced. Unsupported records may require preview fallback. Review import warnings |
-| .svg | Export the current editable layer with paths, text or frame borders |
-| .png | Full image, transparent image or raw current layer |
-| .jpg | Flattened over white |
-| .webm | Timelapse video export in VP8 with a white background |
-
-Other common bitmap images can be opened as documents or imported as layers. The studio does not write native ibisPaint projects, recover earlier drawing sessions from imported files, open IPVZ archives or reconstruct original paths from imported raster images. It has an original brush renderer. Effects in imported documents can look different.
-
-The canvas must fit within 8192 pixels on a side and 16,777,216 pixels in area. The layer and mask limits above also apply to local projects. Smaller devices may need a smaller canvas. Undo keeps up to 80 actions subject to a memory budget. Complex documents and large exports can use substantial RAM.
-
-## Controls
-
-| Shortcut | Action |
-|---|---|
-| B / E | Brush / Eraser |
-| S / K | Smudge / Blur |
-| Y / P | Symmetry / Timelapse |
-| [ and ] | Adjust brush size |
-| I or hold Alt while clicking | Sample visible color |
-| X | Swap foreground and background |
-| G / J | Fill / Gradient |
-| R / U / L | Rectangle / Ellipse / Line |
-| T | Add and edit text |
-| N | Vector drawing and path editing |
-| C | Comic panel tools |
-| O | Perspective ruler |
-| M / V | Rectangular selection / Move |
-| A / W | Lasso / Magic Wand |
-| Ctrl+Shift+I | Invert the selection |
-| D / Q / F | Free transform / Liquify / Filters |
-| Ctrl+A / Ctrl+D | Select all / Deselect |
-| Ctrl+C / Ctrl+X / Ctrl+V | Copy / Cut / Paste using the internal pixel clipboard |
-| Ctrl+Z / Ctrl+Shift+Z | Undo / Redo |
-| Ctrl+J / Ctrl+E | Duplicate / Merge down |
-| Ctrl+S / Ctrl+Shift+S | Save layered file / Export PNG |
-| Wheel or pinch | Zoom around pointer |
-| H or hold Space | Pan |
-| 0 / 1 | Fit canvas / Actual size |
-| Tab / Esc | Focus mode / Back or cancel |
-| ? | Shortcut guide |
-
-Some browser-reserved shortcuts require the menu instead.
-
+**Ctrl+S** saves the layered `.sora` file. **P** opens timelapse replay. The project saves committed paint and recorded edits. Earlier frames can include work that you hid or undid. Pause and clear the recording before sharing a file if you want to leave that history out. The current selection, outline, on-canvas handles, temporary previews and undo history are session controls. They stay out of the exported artwork.

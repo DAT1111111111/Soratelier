@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.ico binary
+*.bmp binary
+*.psd binary
+*.js text eol=lf
+*.cjs text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.ps1 text eol=crlf
+*.md text eol=lf
+studio/psd-codec.js linguist-vendored
+windows/package-lock.json linguist-generated
