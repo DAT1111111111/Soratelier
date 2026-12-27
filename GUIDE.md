@@ -1,7 +1,9 @@
-# Soratelier 2.6 for Windows
+# Soratelier 2.7 for Windows
 
 | To start | Use |
 |---|---|
+| Switch between light and dark | **Ctrl+Shift+L** or the moon or sun in the toolbar |
+| Choose colors and canvas surround | **Canvas → Appearance** |
 | Browse recent work | **Ctrl+Shift+O** or **File → My paintings** |
 | Edit shadows, glow and colors | **Create → Layer effects** |
 | Import the six study brushes | **File → Studio kit → Lantern Ferry kit** |
@@ -22,7 +24,18 @@
 | Save a layered PSD copy | **Export → Photoshop (.psd)** |
 | Save the editable Soratelier project | **Ctrl+S** or **Ctrl+Alt+S** for Save As |
 
-## Finishing tools in 2.6
+## Set up your workspace
+
+Open **Canvas → Appearance** or use the arrow next to the moon or sun on wider windows. On a narrow window, open the menu and choose **Appearance**. In **My paintings**, the sliders button opens the same choices under **Drawing preferences**.
+
+- **System** follows the device, including changes while the studio is open. It is the default. Use the moon, sun or **Ctrl+Shift+L** to pick a fixed mode. Choose **System** again to resume automatic changes.
+- **Light** and **Dark** stay fixed. A higher contrast brush sample in Dark helps distinguish brush tips without changing your paint color.
+- **Accent color** highlights the selected tool, active layer and main actions. Pick Iris, Ocean, Jade, Orchid, Rose or Amber.
+- **Canvas surround** controls the space beyond the canvas. Use **Dot grid** to see the workspace, **Plain** to remove the dots, or **Gray** for neutral gray in both modes.
+
+Changes apply immediately. Click **Done** to return to painting. The settings stay in the local application or browser profile. If storage is unavailable, changes last for the current session. They do not change artwork, project history, exported images or the timelapse.
+
+## Finishing tools
 
 Start in **My paintings → Lantern Ferry**. Each visit opens a fresh copy. Select **08 · Amber light**, open **Create → Layer effects**, and try changing the glow color from amber to cool blue. Choose **Before** to compare. **Cancel** leaves the layer as it was.
 
@@ -175,9 +188,9 @@ Save a **.sora** project to retain paths, lettering, panels, perspective setting
 
 Open **Lantern Ferry.sora** for a ten-layer painting with editable lighting. **Lantern Ferry.png** is the reference image. Import **Lantern Ferry.sorakit** from **File → Studio kit** to add the matching brushes, palettes and gradients.
 
-Extract **Soratelier-Examples.zip**. Open **Lily Pond.sora** in version 2.6 and press **F9**. The matching GIF shows the finished loop. The .sora contains all 30 poses and two fixed layers.
+Extract **Soratelier-Examples.zip**. Open **Lily Pond.sora** in version 2.6 or later and press **F9**. The matching GIF shows the finished loop. The .sora contains all 30 poses and two fixed layers.
 
-Open **Air Mail.sora** in Soratelier 2.6, choose the layer **Flight · paper plane**, and click **Edit** just above the stack. With the selection arrow, drag around the large plane to select its paths. Drag a corner to scale the drawing. Try **Ctrl+Z** to restore it. **Flight.svg** contains this vector layer on its own. **Air Mail.png** shows the finished page and **Air Mail.psd** contains the eight rendered layers and white paper.
+Open **Air Mail.sora** in Soratelier 2.6 or later, choose the layer **Flight · paper plane**, and click **Edit** just above the stack. With the selection arrow, drag around the large plane to select its paths. Drag a corner to scale the drawing. Try **Ctrl+Z** to restore it. **Flight.svg** contains this vector layer on its own. **Air Mail.png** shows the finished page and **Air Mail.psd** contains the eight rendered layers and white paper.
 
 Open **Sea lavender.sora** to try folders, masks and a custom brush. The Wildflowers mask is selected. Press **B**, choose black on the Mask strip, and paint across the flowers along the bottom edge. Press **X** and paint them back. Open the Foreground folder to see the separate layers. Shift-click its mask to compare the whole group.
 

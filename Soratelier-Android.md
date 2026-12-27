@@ -1,6 +1,6 @@
-# Soratelier for Android · 2.6.0
+# Soratelier for Android · 2.7.0
 
-A pocket painting studio for phones and tablets. The app opens to **My paintings** and works offline. Windows and Android share the .sora format. Use 2.6 on both devices to keep editable effects and animation timing.
+A pocket painting studio for phones and tablets. The app opens to **My paintings** and works offline. Windows and Android share the .sora format. Use 2.6 or newer on both devices to keep editable effects and animation timing.
 
 ## Install or update
 
@@ -11,7 +11,19 @@ A pocket painting studio for phones and tablets. The app opens to **My paintings
 3. Open the phone’s Files app and tap **Soratelier.apk**, then **Install**. If prompted, review the installer and allow that file manager to install the APK only if you trust the copy. You can turn that permission back off after installation. Leave Play Protect enabled. Device or organization policies may restrict installation. [Android installation guide](https://developer.android.com/distribute/marketing-tools/alternative-distribution)
 4. Tap **Open** or launch Soratelier from the app drawer. You can delete the installer from Downloads after installation.
 
-## Finishing tools in 2.6
+## Set up your workspace
+
+Tap the **moon** or **sun** at the top of **My paintings**, or beside the zoom controls while drawing. This switches to a fixed light or dark theme.
+
+For more control, open **Menu → File → Appearance** in a painting. In the gallery, tap the sliders button to open **Drawing preferences**.
+
+- **System** follows the phone or tablet while you draw. Choose it again after using the quick switch to resume automatic changes.
+- **Light** and **Dark** stay fixed, including the system bar icons.
+- Tap one of six swatches to change the accent. Choose **Dot grid**, **Plain** or **Gray** for the area outside the painting.
+
+Tap **Done** to return. The app remembers your choices on this device. Your artwork, color palette, saved projects and exports stay the same.
+
+## Finishing tools
 
 Start in **My paintings → Lantern Ferry**. Each visit opens a fresh copy. Select **08 · Amber light**, open **Create → Layer effects**, and try changing the glow color from amber to cool blue. Choose **Before** to compare. **Cancel** leaves the layer as it was.
 
@@ -113,7 +125,7 @@ Open a gallery card’s **…** menu to pin the painting, duplicate it, save a c
 The gallery autosaves inside the app. Wait for **In gallery** before closing. **Uninstalling or clearing app storage removes the private gallery, saved palettes, favorites and custom brushes.** Save important work before doing either.
 
 - Use **Export → Save editable project (.sora)** to keep an independent file in Android Files. The disk button does the same on wider screens. You can also save a copy from a gallery card’s menu.
-- Windows and Android 2.6 keep masks, folders, editable objects, layer effects, animation timing and timelapse in .sora files. Choose **Open** in My paintings on the destination device.
+- Windows and Android 2.6 or later keep masks, folders, editable objects, layer effects, animation timing and timelapse in .sora files. Choose **Open** in My paintings on the destination device.
 - Export your custom brushes from the brush editor as `.sorabrush` files. Device fonts can differ, so save a PNG as a visual reference when moving lettering between devices.
 - Choose **Share PNG** for a flattened picture. Saved projects can include hidden layers and earlier or undone work in their timelapse. Pause and clear the recording before sharing a project if its history is private.
 - PSD and OpenRaster can carry multiple layers. Text, paths and comic panels are rendered as pixels in those formats. Keep the `.sora` master for editable objects, animation and replay.

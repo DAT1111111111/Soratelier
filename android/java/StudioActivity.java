@@ -3,11 +3,13 @@ package com.soratelier.mobile;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.*;
 import android.widget.FrameLayout;
 import android.window.OnBackInvokedDispatcher;
@@ -25,12 +27,61 @@ public final class StudioActivity extends Activity {
     private Documents documents;
     private boolean ready, dead;
     private long lastCrash;
+    private String appearanceMode;
+
+    boolean systemDark() {
+        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    // Local storage is authoritative. This small cache paints the window while
+    // the WebView starts, including when the app differs from the device theme.
+    void appearance(Documents source, String mode) {
+        if (!"system".equals(mode) && !"light".equals(mode) && !"dark".equals(mode)) return;
+        runOnUiThread(() -> {
+            if (dead || documents != source || mode.equals(appearanceMode)) return;
+            appearanceMode = mode;
+            getSharedPreferences("appearance", MODE_PRIVATE).edit().putString("mode",mode).apply();
+            paintWindow();
+        });
+    }
+
+    private void paintWindow() {
+        boolean dark = "dark".equals(appearanceMode) || ("system".equals(appearanceMode) && systemDark());
+        int paper = dark ? Color.rgb(28,30,41) : Color.WHITE;
+        root.setBackgroundColor(paper);
+        if (web != null) web.setBackgroundColor(paper);
+        if (Build.VERSION.SDK_INT >= 30) {
+            // Edge-to-edge windows draw the root behind both system bars.
+            getWindow().setStatusBarColor(Color.TRANSPARENT);
+            getWindow().setNavigationBarColor(Color.TRANSPARENT);
+            getWindow().setNavigationBarContrastEnforced(false);
+            int flags = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) controller.setSystemBarsAppearance(dark ? 0 : flags,flags);
+        } else {
+            getWindow().setStatusBarColor(paper);
+            getWindow().setNavigationBarColor(paper);
+            View decor = getWindow().getDecorView();
+            int flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            int current = decor.getSystemUiVisibility();
+            decor.setSystemUiVisibility(dark ? current & ~flags : current | flags);
+        }
+    }
+
+    @Override public void onConfigurationChanged(Configuration config) {
+        super.onConfigurationChanged(config);
+        if (dead || root == null) return;
+        paintWindow();
+        if (web != null) web.evaluateJavascript("window.dispatchEvent(new Event('sora-color-scheme'))",null);
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
         root = new FrameLayout(this);
-        root.setBackgroundColor(Color.WHITE);
+        appearanceMode = getSharedPreferences("appearance", MODE_PRIVATE).getString("mode", "system");
         setContentView(root);
         if (Build.VERSION.SDK_INT >= 30) {
             root.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -60,11 +111,14 @@ public final class StudioActivity extends Activity {
         web = new WebView(this);
         documents = new Documents(this);
         Documents files = documents;
-        web.setBackgroundColor(Color.rgb(248,249,253));
+        paintWindow();
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setSaveEnabled(false);
         web.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
         WebSettings s = web.getSettings();
+        // Never let automatic WebView recoloring alter artwork or color controls.
+        if (Build.VERSION.SDK_INT >= 33) s.setAlgorithmicDarkeningAllowed(false);
+        else if (Build.VERSION.SDK_INT >= 29) s.setForceDark(WebSettings.FORCE_DARK_OFF);
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);

@@ -21,7 +21,7 @@ const Desk=(()=>{
  function setFinger(v){fingers=prefs.finger=!!v;store()}
  function setPressure(v){pressure=prefs.pressure=!!v;store()}
  function settings(){
-  const list=node('div','deskPrefs');
+  const list=node('div','deskPrefs');list.append(Appearance.panel(true));
   for(const [k,title,description] of [
    ['pressure','Pen pressure','Vary brush size with pressure on supported tablets and pens.'],
    ['finger','Draw with a finger','Turn off to pan with one finger while drawing with a pen or mouse.'],

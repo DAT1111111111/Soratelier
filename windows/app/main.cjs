@@ -1,5 +1,5 @@
 'use strict';
-const {app, BrowserWindow, Menu, dialog, ipcMain, session}=require('electron');
+const {app, BrowserWindow, Menu, dialog, ipcMain, nativeTheme, session}=require('electron');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -190,7 +190,17 @@ async function deflateSegment(raw){
  const compressed=await deflateRaw(raw,{level:6,chunkSize:128*1024,finishFlush:zlib.constants.Z_SYNC_FLUSH});
  return compressed.buffer.slice(compressed.byteOffset,compressed.byteOffset+compressed.byteLength)
 }
+// Apply the renderer's choice before ready-to-show. Native theme changes also
+// update the Windows title bar, file dialogs and prefers-color-scheme.
+function windowColor(){return nativeTheme.shouldUseDarkColors ? '#1c1e29' : '#ffffff'}
 function routes(){
+ const refresh=()=>{if(win&&!win.isDestroyed())win.setBackgroundColor(windowColor())};
+ nativeTheme.on('updated',refresh);
+ listen('appearance',mode=>{
+  if(!['system','dark','light'].includes(mode))return;
+  if(nativeTheme.themeSource!==mode)nativeTheme.themeSource=mode;
+  refresh()
+ });
  handle('deflate-segment',deflateSegment);
  handle('pick',askOpen);handle('read',nextPart);
  handle('abort-read',async id=>{if(id===pendingRead?.id)await stopRead()});
@@ -222,7 +232,7 @@ function create(){
  const screen=require('electron').screen.getPrimaryDisplay().workAreaSize;
  const width=Math.min(1470,Math.round(screen.width*.94)),height=Math.min(970,Math.round(screen.height*.92));
  win=new BrowserWindow({show:false,width,height,minWidth:Math.min(740,screen.width),minHeight:Math.min(540,screen.height),
-   center:true,title:'Soratelier',backgroundColor:'#f8f9fc',icon:ICON,autoHideMenuBar:true,
+   center:true,title:'Soratelier',backgroundColor:windowColor(),icon:ICON,autoHideMenuBar:true,
    webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,sandbox:true,contextIsolation:true,webSecurity:true,webviewTag:false,devTools:!app.isPackaged,spellcheck:false,navigateOnDragDrop:false}
  });
  win.setMenu(null);

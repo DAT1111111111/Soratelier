@@ -15,8 +15,8 @@ using ShareData = Windows.ApplicationModel.DataTransfer.DataPackage;
 [assembly: AssemblyTitle("Soratelier Share")]
 [assembly: AssemblyCompany("Soratelier")]
 [assembly: AssemblyProduct("Soratelier")]
-[assembly: AssemblyVersion("2.6.0.0")]
-[assembly: AssemblyFileVersion("2.6.0.0")]
+[assembly: AssemblyVersion("2.7.0.0")]
+[assembly: AssemblyFileVersion("2.7.0.0")]
 
 [ComImport,Guid("3A3DCD6C-3EAB-43DC-BCDE-45671CE800C8"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 internal interface IShareWindow {

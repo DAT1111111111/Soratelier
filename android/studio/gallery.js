@@ -177,9 +177,9 @@ const Gallery=(()=>{
   if(!visible()||ver!==epoch)return;
   homeEl.replaceChildren();
   const brand=node('div','homeBrand');
-  brand.innerHTML=document.querySelector('header .brand').innerHTML;
+  brand.innerHTML=document.querySelector('header .brand').innerHTML.replaceAll('wing','homeWing');
   const heading=node('div','homeHead');
-  heading.append(brand,btn('help','Touch guide',Phone.guide,'homeHelp','','homeIcon',22),
+  heading.append(brand,Appearance.switcher('homeTheme','homeIcon'),btn('help','Touch guide',Phone.guide,'homeHelp','','homeIcon',22),
    btn('sliders','Drawing preferences',Phone.settings,'homeSettings','','homeIcon',22));
   const content=node('div','homeBody');
   const row=node('div','homeTitle');

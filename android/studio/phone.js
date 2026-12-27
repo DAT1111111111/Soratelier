@@ -30,17 +30,18 @@ const Phone=(()=>{
  function guide(){
   modal('Drawing on Android',
     '<div class="touchGuide"><h3>Move around</h3><p>Pinch with two fingers to zoom. Move both fingers to pan. Tap the percentage to fit the canvas. The four corners button hides the controls.</p>'+
+    '<h3>Appearance</h3><p>Tap the moon or sun next to the zoom controls or in My paintings. Choose Menu → File → Appearance to follow the device theme, change the accent or choose a canvas surround. These settings leave the painting unchanged.</p>'+
     '<h3>Paint</h3><p>Draw with a finger or a pressure-sensitive pen. Hold a finger still on the painting to pick a color. Tap the active Brush button to open the library. The sliders change size and opacity.</p>'+
     '<h3>Undo and redo</h3><p>Tap with two fingers to undo or three to redo. Use the buttons at the top for precise steps.</p>'+
     '<h3>Tools and layers</h3><p>Tools shows all drawing tools. Create opens text, balloons, vector layers, comic layouts and perspective. In Layers, select a row and use the arrows to reorder it. Tap its menu for more actions.</p>'+
     '<h3>Keep your paintings</h3><p>The gallery autosaves on this device. Use Export → Save editable project to keep a .sora file with layers and recorded changes. Uninstalling clears the gallery and saved brushes. The Android Back button closes the current panel or returns to the gallery.</p>'+
     '<h3>Animation</h3><p>Choose Frame animation in Create, or start with the Lily Pond study. You can also open a GIF as editable frames. Use + for a new frame, the overlapping circles for onion skin and the play button for preview and export. Tap the selected frame for timing and more options. Only the marked layers and folders change during playback.</p>'+
     '<h3>Reference and colors</h3><p>Choose Reference image in Create. Pinch to zoom and tap the image to pick a color. Open Colors to save swatches or extract a new palette. Tap a star in the brush library to keep a brush in Favorites.</p>'+
-    '<h3>Move to Windows</h3><p>Open the .sora file in Soratelier 2.4 or later. Keep an Android copy for animation timing, which older apps drop on save. Text uses available device fonts. PSD preserves layers and renders editable objects as pixels.</p>'+
-    '<h3>Privacy</h3><p>Recording can include hidden or undone work. Pause and clear the timelapse before sharing a project without its history. Share PNG for just the visible painting.</p><small>Soratelier 2.6.0 for Android</small></div>','Done')
+    '<h3>Move to Windows</h3><p>Open the .sora file in Soratelier 2.7 on Windows to keep the layers, animation timing and effects. Keep a copy before saving in an older app. Text uses available device fonts. PSD preserves layers and renders editable objects as pixels.</p>'+
+    '<h3>Privacy</h3><p>Recording can include hidden or undone work. Pause and clear the timelapse before sharing a project without its history. Share PNG for just the visible painting.</p><small>Soratelier 2.7.0 for Android</small></div>','Done')
  }
  function settings(){
-  const box=node('div','touchPrefs');
+  const box=node('div','touchPrefs');box.append(Appearance.panel(true));
   for(const [key,title,description] of [
    ['finger','Draw with a finger','Turn off to draw with a pen and pan with your finger.'],
    ['gestures','Undo and redo taps','Two fingers undo, three redo. Pinch to zoom either way.'],
@@ -86,7 +87,7 @@ const Phone=(()=>{
    p.className='mobileSheet quickMenu';
    const tabs=node('div','menuTabs'),items=node('div','menuList');
    const menus={
-    File:()=>[['My paintings',Gallery.home,'','gallery'],...fileItems().slice(0,7),null,['Export and share',()=>section($('export'),'Export'),'','export'],['Touch guide',guide,'','help'],['Drawing preferences',settings,'','sliders']],
+    File:()=>[['My paintings',Gallery.home,'','gallery'],...fileItems().slice(0,7),null,['Export and share',()=>section($('export'),'Export'),'','export'],['Appearance',Appearance.open,'','appearance'],['Drawing preferences',settings,'','sliders'],['Touch guide',guide,'','help']],
     Create:()=>[...createItems(),['Symmetry',()=>symmetryMenu($('symmetry')),'','symmetry'],['Timelapse',openReplay,'','film']],
     Edit:editItems,
     Canvas:()=>[['Reference image',Reference.menu,'','image'],['Frame animation',Frames.make,'','film'],...canvasItems().slice(0,-1),['Touch guide',guide,'','help']],

@@ -63,6 +63,7 @@ Run `python prepare.py` first. The following checks use Chrome and Playwright Co
 
 ```sh
 npm install --prefix out --no-save --ignore-scripts playwright-core@1.55.0
+node out/tests/appearance.cjs
 node out/tests/finishing.cjs
 node out/tests/transfer26.cjs
 node out/android/qa/finish26.cjs
@@ -73,16 +74,21 @@ node out/android/qa/gallery.cjs
 node out/android/qa/motion.cjs
 ```
 
+The appearance check covers both page builds, live system changes, manual overrides, accent contrast, narrow screens, fallback storage and unchanged pixel data. Edit `studio/appearance.js` and `studio/appearance.css` for shared appearance settings. The head script applies them before the first style sheet. Keep these settings outside project serialization.
+
 The transfer check saves and reopens a layered study in both interfaces. It covers an editable glow, kit merging, undo, crop, animation and project conversion. The Android interface tests use mobile browser viewports. For native file handling, install the APK on a test device and check opening, saving, sharing, and recovery after an app restart.
 
 On Windows, run `npm ci` in `out/windows` and install Playwright Core as above. These checks launch Electron with an isolated gallery and temporary file dialogs.
 
 ```powershell
+node out/win-qa/appearance.cjs
 node out/win-qa/finish26.cjs
 node out/win-qa/restart.cjs
 ```
 
 To test the packaged editor after `npm run portable`, set `$env:SORATELIER_PACKED_TEST = "1"` for these commands.
+
+Run the Windows appearance test after a portable build with `SORATELIER_PACKED_TEST=1` to target the packaged application. It checks native and page theme changes, settings after a restart, and writes previews to `out/test-output/`. On Android, check **System** by changing the device night setting with a painting open, then select a fixed theme and relaunch.
 
 ## Contributing
 

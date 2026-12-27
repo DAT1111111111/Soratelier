@@ -191,11 +191,11 @@ const Gallery=(()=>{
   if(!visible()||ver!==epoch)return;
   homeEl.replaceChildren();
   const brand=node('div','homeBrand');
-  brand.innerHTML=document.querySelector('header .brand').innerHTML;
+  brand.innerHTML=document.querySelector('header .brand').innerHTML.replaceAll('wing','homeWing');
   const heading=node('div','homeHead');
   heading.append(brand);
   if(P)heading.append(btn('back','Return to '+P.name+' (Esc)',resume,'returnPainting','Back to painting','outline'));
-  heading.append(btn('help','Keyboard shortcuts',help,'homeHelp','','homeIcon',22),
+  heading.append(Appearance.switcher('homeTheme','homeIcon'),btn('help','Keyboard shortcuts',help,'homeHelp','','homeIcon',22),
    btn('sliders','Drawing preferences',Desk.settings,'homeSettings','','homeIcon',22));
   const content=node('div','homeBody');
   const row=node('div','homeTitle');

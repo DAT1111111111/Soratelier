@@ -15,13 +15,13 @@
 #poseGuides .poseDot{fill:white;stroke:#564bda;stroke-width:1.6;pointer-events:none;filter:drop-shadow(0 1px 2px #28214740)}
 #poseGuides .turn{fill:#5447db;stroke:white;stroke-width:2}
 #poseGuides g:hover .poseDot{fill:#d6d0ff}
-.segments{display:flex;gap:2px;background:#f1f2f7;border-radius:9px;padding:3px;align-items:stretch}
-.segments button{flex:1;min-height:28px;min-width:30px;color:#63657a;padding:4px 6px;border-radius:7px}
-.segments button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #2526371c;font-weight:650}
+.segments{display:flex;gap:2px;background:var(--sunken);border-radius:9px;padding:3px;align-items:stretch}
+.segments button{flex:1;min-height:28px;min-width:30px;color:var(--ui);padding:4px 6px;border-radius:7px}
+.segments button[aria-pressed=true]{background:var(--panel);color:var(--accent);box-shadow:0 1px 4px #2526371c;font-weight:650}
 #opts .segments button{min-height:28px}
-#opts .warpMode{height:31px;background-color:#f4f3ff;color:#443abd;border-color:transparent;font-weight:600;width:110px}
+#opts .warpMode{height:31px;background-color:var(--atint);color:var(--accent);border-color:transparent;font-weight:600;width:110px}
 #selectActions{flex-direction:row-reverse}
-#workbench{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:white;overflow:hidden;--x:clamp(12px,1.25vw,18px);z-index:3}
+#workbench{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:var(--panel);overflow:hidden;--x:clamp(12px,1.25vw,18px);z-index:3}
 body.editing #inspector,body.editing #opts,body.editing #cursor,body.editing #guides,body.editing #ghosts{display:none!important}
 body.editing #headBtns,body.editing #tools,body.editing #nav{opacity:.53}
 body.editing #tools:has(#tool-transform.active){opacity:.88}
@@ -31,7 +31,7 @@ body.editing #tools:has(#tool-transform.active){opacity:.88}
 .benchTitle h2 svg{color:var(--accent)}
 .benchTitle button{margin-right:-5px}
 .benchTarget{padding:2px var(--x) 14px;border-bottom:1px solid var(--line)}
-#workbench select{height:34px;border:1px solid var(--border);padding:5px 9px;border-radius:8px;min-width:0;width:100%;font-size:12.5px;color:#33354d;background-color:white}
+#workbench select{height:34px;border:1px solid var(--border);padding:5px 9px;border-radius:8px;min-width:0;width:100%;font-size:12.5px;color:var(--ink);background-color:var(--panel)}
 #editSource{flex:1;text-overflow:ellipsis}
 .targetBadge{color:var(--accent);background:var(--aweak);font-size:11.5px;font-weight:600;border-radius:6px;padding:5px 8px}
 .benchBody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:14px var(--x)}
@@ -41,14 +41,14 @@ body.editing #tools:has(#tool-transform.active){opacity:.88}
 .benchActions button{min-height:37px;flex:1}
 .benchLabel{font-size:13px;font-weight:650;margin:17px 0 9px;min-height:21px;color:var(--ink)}
 .sourceNote,.toolNote,.previewState{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.5}
-.sourceNote{margin:0 0 13px;padding:9px 11px;border-radius:9px;background:#f3f2fd;color:#575278}
+.sourceNote{margin:0 0 13px;padding:9px 11px;border-radius:9px;background:var(--atint);color:var(--ui)}
 #uniformScale{min-height:26px;font-size:12px;padding:3px 9px;gap:5px}
 .poseModes button{font-size:12px;gap:5px;padding:6px}
 .poseFields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .poseFields+.poseFields{margin-top:12px}
-.poseField{display:block;min-width:0;font-size:12px;color:#656979}
-.poseInput{display:flex;align-items:center;gap:4px;border:1px solid var(--border);border-radius:8px;padding:0 9px;margin-top:5px;background:#fff}
-.poseInput:focus-within{outline:2px solid #9087ff}
+.poseField{display:block;min-width:0;font-size:12px;color:var(--ui)}
+.poseInput{display:flex;align-items:center;gap:4px;border:1px solid var(--border);border-radius:8px;padding:0 9px;margin-top:5px;background:var(--panel)}
+.poseInput:focus-within{outline:2px solid var(--accent)}
 .poseInput input{font:500 13px 'Segoe UI',sans-serif;width:100%;min-width:0;outline:0!important;border:none;background:none;padding:8px 0;color:var(--ink)}
 .poseButtons{align-self:end;justify-content:stretch}
 .poseButtons button{flex:1;min-height:35px;background:var(--soft)}
@@ -58,19 +58,19 @@ body.editing #tools:has(#tool-transform.active){opacity:.88}
 .poseFlips button{gap:6px;flex:1;font-size:12px;padding:7px}
 .filterNav button{font-size:12px;padding:4px}
 .effectGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 6px;padding:2px 4px 2px 1px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;max-height:clamp(151px,28vh,244px);margin-top:12px}
-button.fxTile{display:flex;flex-direction:column;min-width:0;min-height:0;padding:3px;gap:5px;font-size:11px;color:var(--ink);border:1px solid transparent;border-radius:9px;background:#f6f7fa;overflow:hidden}
+button.fxTile{display:flex;flex-direction:column;min-width:0;min-height:0;padding:3px;gap:5px;font-size:11px;color:var(--ink);border:1px solid transparent;border-radius:9px;background:var(--soft);overflow:hidden}
 .fxTile canvas{width:100%;height:clamp(44px,5.8vh,56px);object-fit:cover;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/10px 10px;border-radius:6px}
 .fxTile span{margin-bottom:2px;text-overflow:ellipsis;white-space:nowrap;max-width:100%;overflow:hidden}
-.fxTile:hover{border-color:#c3bffb;background:#eeeefe}
-.fxTile[aria-pressed=true]{background:#efedff;color:var(--accent);font-weight:650;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.fxTile:hover{border-color:var(--accent-line);background:var(--aweak)}
+.fxTile[aria-pressed=true]{background:var(--aweak);color:var(--accent);font-weight:650;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .knobs{border-top:1px solid var(--line);padding-top:1px;margin-top:14px}
 .knobs .benchLabel{margin-top:11px;font-size:14px}
 .knobs .fxSlider{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;width:100%;margin-top:7px;font-size:12.5px}
-.knobs .fxSlider span{color:#55596b;display:block}
+.knobs .fxSlider span{color:var(--ui);display:block}
 .knobs .fxSlider input[type=range]{width:100%;grid-column:1 / -1;grid-row:2}
-.knobs .fxSlider output{grid-column:2;grid-row:1;text-align:right;min-width:42px;font-weight:600;font-variant-numeric:tabular-nums;color:#403799}
+.knobs .fxSlider output{grid-column:2;grid-row:1;text-align:right;min-width:42px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
 .toneColors label{display:flex;align-items:center;gap:6px;font-size:12px}
-.toneColors input{padding:1px;border-radius:7px;height:29px;width:38px;border:1px solid var(--line);background:white}
+.toneColors input{padding:1px;border-radius:7px;height:29px;width:38px;border:1px solid var(--line);background:var(--panel)}
 .previewState{margin-top:9px;font-size:11px}
 #popover .item{flex-shrink:0}
 @media(max-height:795px){

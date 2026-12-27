@@ -6,13 +6,13 @@
 #gallery .homeHead{height:78px;border-bottom:1px solid var(--line);gap:6px}
 #gallery .homeTitle{margin:30px 0 18px}
 #gallery .homeTitle button,#returnPainting{padding-inline:17px}
-#returnPainting{margin-right:12px;background:white}
+#returnPainting{margin-right:12px;background:var(--panel)}
 #gallery .studyHeading{margin-top:35px}
-#gallery .coverCard,#gallery .quickCanvas{border:1px solid #e1e4ef;box-shadow:0 2px 5px #232f5b05;transition:box-shadow .15s,border-color .15s}
-#gallery .coverCard:hover,#gallery .quickCanvas:hover,#returnPainting:hover{background:#fff;border-color:#a5a2ef;box-shadow:0 4px 14px #48468218}
+#gallery .coverCard,#gallery .quickCanvas{border:1px solid var(--line);box-shadow:0 2px 5px #232f5b05;transition:box-shadow .15s,border-color .15s}
+#gallery .coverCard:hover,#gallery .quickCanvas:hover,#returnPainting:hover{background:var(--panel);border-color:var(--accent-line);box-shadow:0 4px 14px #48468218}
 #gallery .coverCard:is(:focus-visible,:active){outline:2px solid var(--accent);outline-offset:1px}
 #gallery .projectGrid,#gallery .studies,#gallery .quickSizes{gap:18px}
-.projectItem .coverCard img{height:auto;aspect-ratio:1.47;object-fit:contain;background:#eef0f6}
+.projectItem .coverCard img{height:auto;aspect-ratio:1.47;object-fit:contain;background:var(--card-mat)}
 #gallery .coverCard .caption{padding:13px 15px 15px;gap:4px}
 #gallery .projectItem .caption{padding-right:45px}
 #gallery .caption small,#gallery .caption strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -20,8 +20,8 @@
 #gallery .galleryTools label:focus-within{outline:2px solid var(--accent)}
 #gallery .galleryTools input{outline:none}
 #gallery .galleryTools select{min-width:158px}
-#gallery .homeFoot{margin:26px auto;line-height:1.6;color:#656b81}
-#gallery .localNote{padding:10px 15px;background:#e9e7fd;color:#4d449f;border-radius:10px;overflow-wrap:anywhere}
+#gallery .homeFoot{margin:26px auto;line-height:1.6;color:var(--muted)}
+#gallery .localNote{padding:10px 15px;background:var(--aweak);color:var(--emphasis);border-radius:10px;overflow-wrap:anywhere}
 #gallery .homeBrand svg{flex:none}
 #gallery .homeTitle h1{font-size:27px}
 #gallery .studyHeading h2{font-size:20px}
@@ -38,11 +38,11 @@ body.animating:not(.editing,.focus) #inspector{grid-area:1/3/-1/4}
 #timeline #celOptions{min-width:57px;padding-inline:4px;gap:3px}
 #timeline #playTimeline{min-width:40px;min-height:40px}
 #timeline .active{color:var(--accent);background:var(--aweak)}
-#celStrip{margin:0 7px;gap:6px;scrollbar-width:thin;scrollbar-color:#c7c9db transparent}
+#celStrip{margin:0 7px;gap:6px;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}
 #celStrip::-webkit-scrollbar{display:block;height:6px}
-#celStrip::-webkit-scrollbar-thumb{background:#c7c9db;border-radius:5px}
+#celStrip::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:5px}
 #celStrip .celThumb{border-radius:8px}
-#celStrip .celThumb:hover{border-color:#8177e9}
+#celStrip .celThumb:hover{border-color:var(--accent)}
 #celStrip .celThumb[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .sheetHeading{display:flex;align-items:center;justify-content:space-between;padding:0 1px 5px;gap:6px}
 .sheetHeading strong{font-size:16px;font-weight:650;letter-spacing:-.32px}
@@ -63,12 +63,12 @@ body.animating:not(.editing,.focus) #inspector{grid-area:1/3/-1/4}
 #refFrame{cursor:crosshair}
 #refGrip{cursor:nwse-resize}
 .paletteBar{margin:13px 0 5px;gap:6px}
-.paletteBar select{height:31px;border-radius:8px;border:1px solid var(--border);background:white;padding:4px 7px;color:var(--ink)}
+.paletteBar select{height:31px;border-radius:8px;border:1px solid var(--border);background:var(--panel);padding:4px 7px;color:var(--ink)}
 .paletteBar button{min-width:31px;min-height:31px;padding:4px}
 #colorPanel{padding-bottom:10px}
 #studioApp #palette{grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;max-height:88px}
 #studioApp #palette button{max-width:26px}
-#popover .tipBox .starBrush:hover{background:#efedff;color:var(--accent)}
+#popover .tipBox .starBrush:hover{background:var(--aweak);color:var(--accent)}
 @media(max-height:850px){
  :root{--track-height:83px}
  #timeline{padding-block:8px}

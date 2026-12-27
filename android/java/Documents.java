@@ -96,6 +96,9 @@ final class Documents {
     }
     private void fail(String id,String message){finish(id,null,message,false);}
 
+    @JavascriptInterface public boolean systemDark() { return app.systemDark(); }
+    @JavascriptInterface public void appearance(String mode) { app.appearance(this, mode); }
+
     @JavascriptInterface public synchronized boolean open(String id,String type) {
         if(type==null||!type.matches("open|psd|layer|brush|kit|reference")||!accept(id))return false;
         kind=type;pending=READ;

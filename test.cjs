@@ -16,7 +16,10 @@ assert.ok(read('android/AndroidManifest.xml').includes('android:versionName="' +
 
 for (const name of ['Soratelier.html', 'android/build/index.html', 'windows/app/index.html']) {
   const page = read('out/' + name);
-  assert(!page.includes('/* CODE */') && !page.includes('/* STYLE */'));
+  assert(!page.includes('/* CODE */') && !page.includes('/* STYLE */') && !page.includes('/* APPEARANCE */'));
+  const start = page.indexOf('const Appearance =');
+  assert(start > 0 && start < page.indexOf('<style>'), name + ' must apply the theme before paint');
+  assert(page.includes(':root[data-theme=dark]') && page.includes('Soratelier.appearance'));
   assert(!/@(plane|harbour|bloom|pond|lantern)@/.test(page));
   const scripts = [...page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)];
   assert(scripts.some(m => m[1].length > 500000));
@@ -25,5 +28,6 @@ for (const name of ['Soratelier.html', 'android/build/index.html', 'windows/app/
     assert(page.includes(feature), name + ' missing ' + feature);
   }
   if (name.startsWith('windows')) assert(page.includes('connectDesktop()'));
+  assert.equal(page.includes('<html lang="en" data-mobile>'), name.startsWith('android'));
   console.log('OK', version, name);
 }

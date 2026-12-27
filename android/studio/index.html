@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mobile>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; img-src blob: data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Soratelier</title>
+<meta name="theme-color" content="#ffffff">
+<script>/* APPEARANCE */</script>
 <style>/* STYLE */</style>
 </head>
 <body class="atHome">
@@ -64,7 +66,7 @@
 (function(){
  var el=document.getElementById('loading');
  function unsupported(){
-  el.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;background:#f4f5fa;color:#333354;font:16px/1.5 sans-serif';
+  el.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;background:var(--paper,#f4f5fa);color:var(--ink,#333354);font:16px/1.5 sans-serif';
   el.textContent='Soratelier could not start. Update Android System WebView and Chrome, then reopen the app. Your saved paintings stay in the gallery.'
  }
  window.addEventListener('error',function(e){if(!el.hidden&&e.error&&e.error.name==='SyntaxError')unsupported()});

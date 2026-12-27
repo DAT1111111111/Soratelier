@@ -1,0 +1,5 @@
+<resources>
+    <color name="paper">#1C1E29</color>
+    <color name="systemBar">#1C1E29</color>
+    <bool name="lightBars">false</bool>
+</resources>

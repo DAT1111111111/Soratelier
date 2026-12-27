@@ -181,6 +181,7 @@ function setupInput(){
  stage.addEventListener('wheel',e=>{if(!P||e.target.closest('.floating'))return;e.preventDefault();if(gesture||Workshop.dragging())return;const p=coordinates(e);zoomAt(zoom*Math.exp(-clamp(e.deltaY,-180,180)*.0024),p.sx,p.sy);if(!Workshop.current)cursorAt(e,coordinates(e))},{passive:false});
  document.addEventListener('keydown',e=>{
    const k=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;
+   if(Appearance.shortcut(e,k,ctrl))return;
    if(busy||dialog.open||$('replay').open)return;
    if(Gallery.visible()){
     if(Gallery.opening)return;
@@ -232,7 +233,7 @@ function setupInput(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty&&savedLabel==='Saving…'){clearTimeout(saveTimer);autosave()}})
 }
 async function boot(){
- headerUI();initTools();setupLayers();setupColor();setupInput();
+ headerUI();initTools();setupLayers();setupColor();Appearance.mount();setupInput();
  Desk.init();Frames.init();Reference.init();Pigment.init();
  await Gallery.init();
  $('loading').hidden=true;requestAnimationFrame(fit);if(Device.desktop)connectDesktop();setTimeout(warmPreviews,450)

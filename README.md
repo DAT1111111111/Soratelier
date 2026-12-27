@@ -2,11 +2,21 @@
 
 An offline drawing and animation studio for Windows, Android, and the browser. Paint with pressure-sensitive brushes, edit text and vector paths, and keep the same layered project when you switch devices.
 
-**[Download 2.6.0](https://github.com/DAT1111111111/Soratelier/releases/tag/v2.6.0)** · [Drawing guide](GUIDE.md) · [Android guide](Soratelier-Android.md) · [Build and test](CONTRIBUTING.md) · [MIT license](LICENSE)
+**[Previous release · 2.6.0](https://github.com/DAT1111111111/Soratelier/releases/tag/v2.6.0)** · [Drawing guide](GUIDE.md) · [Android guide](Soratelier-Android.md) · [Build and test](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-![Soratelier on Windows with Lantern Ferry, its color palette, and the editable layers](Soratelier-Preview.png)
+![Soratelier in dark mode with Cape Solace, a color picker and editable layers](Soratelier-Preview.png)
+
+## Choose your workspace in 2.7
+
+Start with **System** to follow the device, or pick **Light** or **Dark**. Click the moon or sun in the editor or gallery to switch instantly. On Windows and in the browser, **Ctrl+Shift+L** does the same.
+
+Open **Canvas → Appearance** on desktop or **Menu → File → Appearance** on Android. Choose one of six accent colors and a dotted, plain or neutral gray surround. Your choices stay on this device. Switching themes leaves artwork, color values and exports unchanged.
+
+[See the Appearance controls on Windows](docs/appearance.png) · [See the Android workspace](docs/android.png)
 
 ## Start drawing
+
+This source tree builds **2.7.0**. See the [build instructions](CONTRIBUTING.md) to run it locally. The download links below point to **2.6.0**, which predates the appearance controls.
 
 | Platform | Download | First step |
 | --- | --- | --- |
@@ -17,7 +27,7 @@ An offline drawing and animation studio for Windows, Android, and the browser. P
 
 Use [SHA256SUMS.txt](https://github.com/DAT1111111111/Soratelier/releases/download/v2.6.0/SHA256SUMS.txt) to check the downloads. The app works offline and keeps its gallery on your device. Save important work as `.sora` files before clearing app or browser storage.
 
-## Try the new tools in 2.6
+## Try the finishing tools
 
 1. Open **My paintings → Lantern Ferry** to work on a fresh copy of the ten-layer night scene.
 2. Select **08 · Amber light** and open **Create → Layer effects**. Change the glow from amber to blue. Press **Before** to compare, then **Apply** to keep the effect editable.

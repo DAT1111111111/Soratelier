@@ -181,6 +181,7 @@ function setupInput(){
  stage.addEventListener('wheel',e=>{if(!P||e.target.closest('.floating'))return;e.preventDefault();if(gesture||Workshop.dragging())return;const p=coordinates(e);zoomAt(zoom*Math.exp(-clamp(e.deltaY,-180,180)*.0024),p.sx,p.sy);if(!Workshop.current)cursorAt(e,coordinates(e))},{passive:false});
  document.addEventListener('keydown',e=>{
    const k=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;
+   if(Appearance.shortcut(e,k,ctrl))return;
    if(Gallery.visible()||!P||busy||dialog.open||$('replay').open)return;
    if(Workshop.current){Workshop.key(e,k,ctrl);return}
    if(!gesture&&Perspective.editing&&(['escape','enter'].includes(k)||ctrl&&k==='z')){e.preventDefault();Perspective.endEdit(k==='enter');return}
@@ -219,7 +220,7 @@ function setupInput(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)SoraMobile.pause()})
 }
 async function boot(){
- headerUI();initTools();setupLayers();setupColor();setupInput();
+ headerUI();initTools();setupLayers();setupColor();Appearance.mount();setupInput();
  Phone.setup();Frames.init();Reference.init();Pigment.init();await Gallery.init();$('loading').hidden=true
 }
 boot().catch(e=>{$('loading').textContent='Could not start the studio. '+e.message;console.error(e)})
