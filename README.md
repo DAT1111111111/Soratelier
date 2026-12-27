@@ -20,12 +20,25 @@ Choose a download below or [build Soratelier 2.7.0 from source](CONTRIBUTING.md)
 
 | Platform | Download | First step |
 | --- | --- | --- |
-| Windows x64 | [Soratelier.exe](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/Soratelier.exe) | Run the portable app. The Windows binary is unsigned. |
+| Windows x64 | [Soratelier.exe](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/Soratelier.exe) | Run the portable app. [Check its self-signed signature and file hash](#verify-the-windows-download). |
 | Android 9 or newer | [Soratelier.apk](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/Soratelier.apk) | Install the signed APK. To keep your gallery, back up important projects, then install over the previous release and choose **Update**. |
 | Browser | [Soratelier.html](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/Soratelier.html) | Save the file and open it locally in Chrome or Edge. |
 | Any platform | [Editable examples](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/Soratelier-Examples.zip) | Extract the ZIP and open a `.sora` project from **My paintings**. |
 
 Use [SHA256SUMS.txt](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/SHA256SUMS.txt) to check the downloads. The app works offline and keeps its gallery on your device. Save important work as `.sora` files before clearing app or browser storage.
+
+### Verify the Windows download
+
+The current **2.7.0** portable EXE has a SHA-256 Authenticode signature from Soratelier and an RFC 3161 timestamp from DigiCert. Soratelier uses a **self-signed certificate**. Windows may report an unknown publisher, an untrusted certificate chain or a SmartScreen warning. The timestamp verifies the signing time only.
+
+In PowerShell, run `Get-FileHash .\Soratelier.exe -Algorithm SHA256` in your download folder and compare the full result with the first value below. The [public certificate](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/Soratelier-CodeSigning.cer) is provided for inspection only. Leave your Windows trust settings unchanged.
+
+| Windows release file | SHA-256 |
+| --- | --- |
+| `Soratelier.exe` | `82d698de18db50100993d1726f1fd1d6e466db9347f3feff5d677e144c65cdda` |
+| `Soratelier-CodeSigning.cer` | `47cba928b31a93fb9c914d7499f443540c72b04be5b46819fe43e05b3a7d6bed` |
+
+The signed download replaced the original unsigned 2.7.0 file at the same URL. Its bundled program is unchanged.
 
 ## Try the finishing tools
 
