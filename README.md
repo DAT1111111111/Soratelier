@@ -2,7 +2,7 @@
 
 An offline drawing and animation studio for Windows, Android, and the browser. Paint with pressure-sensitive brushes, edit text and vector paths, and keep the same layered project when you switch devices.
 
-**[Previous release · 2.6.0](https://github.com/DAT1111111111/Soratelier/releases/tag/v2.6.0)** · [Drawing guide](GUIDE.md) · [Android guide](Soratelier-Android.md) · [Build and test](CONTRIBUTING.md) · [MIT license](LICENSE)
+**[Download 2.7.0](https://github.com/DAT1111111111/Soratelier/releases/tag/v2.7.0)** · [Drawing guide](GUIDE.md) · [Android guide](Soratelier-Android.md) · [Build and test](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 ![Soratelier in dark mode with Cape Solace, a color picker and editable layers](Soratelier-Preview.png)
 
@@ -16,16 +16,16 @@ Open **Canvas → Appearance** on desktop or **Menu → File → Appearance** on
 
 ## Start drawing
 
-This source tree builds **2.7.0**. See the [build instructions](CONTRIBUTING.md) to run it locally. The download links below point to **2.6.0**, which predates the appearance controls.
+Choose a download below or [build Soratelier 2.7.0 from source](CONTRIBUTING.md).
 
 | Platform | Download | First step |
 | --- | --- | --- |
-| Windows x64 | [Soratelier.exe](https://github.com/DAT1111111111/Soratelier/releases/download/v2.6.0/Soratelier.exe) | Run the portable app. The Windows binary is unsigned. |
-| Android 9 or newer | [Soratelier.apk](https://github.com/DAT1111111111/Soratelier/releases/download/v2.6.0/Soratelier.apk) | Install the signed APK. To keep your gallery, back up important projects, then install over the previous release and choose **Update**. |
-| Browser | [Soratelier.html](https://github.com/DAT1111111111/Soratelier/releases/download/v2.6.0/Soratelier.html) | Save the file and open it locally in Chrome or Edge. |
-| Any platform | [Editable examples](https://github.com/DAT1111111111/Soratelier/releases/download/v2.6.0/Soratelier-Examples.zip) | Extract the ZIP and open a `.sora` project from **My paintings**. |
+| Windows x64 | [Soratelier.exe](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/Soratelier.exe) | Run the portable app. The Windows binary is unsigned. |
+| Android 9 or newer | [Soratelier.apk](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/Soratelier.apk) | Install the signed APK. To keep your gallery, back up important projects, then install over the previous release and choose **Update**. |
+| Browser | [Soratelier.html](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/Soratelier.html) | Save the file and open it locally in Chrome or Edge. |
+| Any platform | [Editable examples](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/Soratelier-Examples.zip) | Extract the ZIP and open a `.sora` project from **My paintings**. |
 
-Use [SHA256SUMS.txt](https://github.com/DAT1111111111/Soratelier/releases/download/v2.6.0/SHA256SUMS.txt) to check the downloads. The app works offline and keeps its gallery on your device. Save important work as `.sora` files before clearing app or browser storage.
+Use [SHA256SUMS.txt](https://github.com/DAT1111111111/Soratelier/releases/download/v2.7.0/SHA256SUMS.txt) to check the downloads. The app works offline and keeps its gallery on your device. Save important work as `.sora` files before clearing app or browser storage.
 
 ## Try the finishing tools
 
